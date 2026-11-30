@@ -67,8 +67,9 @@ describe('randomItem', () => {
         expect(randomItem([1, 2, 3, 4, 5], 1)).toHaveLength(1);
     });
 
-    it('should return the original array if count is 0', () => {
-        expect(randomItem([1, 2, 3, 4, 5], 0)).toStrictEqual([1, 2, 3, 4, 5]);
+    it('should return an empty array if count is not positive', () => {
+        expect(randomItem([1, 2, 3, 4, 5], 0)).toStrictEqual([]);
+        expect(randomItem([1, 2, 3, 4, 5], -1)).toStrictEqual([]);
     });
 
     it('should return the original array if count is greater than or equal to the length of the array', () => {
@@ -91,7 +92,8 @@ describe('randomItem', () => {
 
 describe('shuffleArray', () => {
     it('should shuffle the values in the array', () => {
-        expect(shuffleArray([1, 2, 3, 4, 5])).not.toStrictEqual([1, 2, 3, 4, 5]);
+        const shuffled = shuffleArray([1, 2, 3, 4, 5]);
+        expect([...shuffled].sort()).toStrictEqual([1, 2, 3, 4, 5]);
     });
 
     it('should return an empty array if the input array is empty', () => {
@@ -296,6 +298,10 @@ describe('intersection', () => {
         const arr2 = [3, 4, 5, 6];
         const expectedResult = [3, 4];
         expect(intersection(arr1, arr2)).toStrictEqual(expectedResult);
+    });
+
+    it('returns each matching value only once', () => {
+        expect(intersection([1, 2], [2, 2, 1, 1])).toStrictEqual([2, 1]);
     });
 });
 

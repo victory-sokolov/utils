@@ -71,7 +71,7 @@ const createLruGet =
         const entry = store.get(key);
         if (!entry) return null;
 
-        if (Date.now() > entry.expiresAt) {
+        if (Date.now() >= entry.expiresAt) {
             store.delete(key);
             return null;
         }
@@ -91,8 +91,8 @@ const createLruSet =
 
         // Evict oldest if at capacity
         if (store.size >= maxSize) {
-            const oldestKey = store.keys().next().value;
-            if (oldestKey) store.delete(oldestKey);
+            const oldest = store.keys().next();
+            if (!oldest.done) store.delete(oldest.value);
         }
 
         store.set(key, {
@@ -140,22 +140,33 @@ export const lruCache = <T = unknown>(maxSize: number, ttl: number): LRUCacheAPI
  * @param cacheInstance - The cache instance to use
  * @param getKey - Function to generate cache key from arguments
  */
-export const withCache =
-    <TArgs extends unknown[], TResult>(
-        fn: (...args: TArgs) => Promise<TResult>,
-        cacheInstance: LRUCacheAPI<{ cached: boolean; result: TResult }>,
-        getKey: (...args: TArgs) => string,
-    ): ((...args: TArgs) => Promise<{ cached: boolean; result: TResult }>) =>
-    (...args: TArgs) => {
-        const key = getKey(...args);
-        const cached = cacheInstance.get(key);
+export const withCache = <TArgs extends unknown[], TResult>(
+    fn: (...args: TArgs) => Promise<TResult>,
+    cacheInstance: LRUCacheAPI<{ cached: boolean; result: TResult }>,
+    getKey: (...args: TArgs) => string,
+): ((...args: TArgs) => Promise<{ cached: boolean; result: TResult }>) =>
+    (() => {
+        const inFlight = new Map<string, Promise<TResult>>();
+        return (...args: TArgs) => {
+            const key = getKey(...args);
+            const cached = cacheInstance.get(key);
 
-        if (cached) {
-            return Promise.resolve({ cached: true, result: cached.result });
-        }
+            if (cached) {
+                return Promise.resolve({ cached: true, result: cached.result });
+            }
 
-        return fn(...args).then(result => {
-            cacheInstance.set(key, { cached: false, result });
-            return { cached: false, result };
-        });
-    };
+            const existing = inFlight.get(key);
+            if (existing) {
+                return existing.then(result => ({ cached: true, result }));
+            }
+
+            const pending = fn(...args).then(result => {
+                cacheInstance.set(key, { cached: false, result });
+                return result;
+            });
+            inFlight.set(key, pending);
+            return pending
+                .then(result => ({ cached: false, result }))
+                .finally(() => inFlight.delete(key));
+        };
+    })();

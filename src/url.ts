@@ -22,10 +22,11 @@ export const addTrailingSlash = (url: string): string => url.replace(/\/?$/, '/'
  * @returns Object with query parameters
  */
 export const getQueryParams = (url: string): Record<string, string> => {
-    const [, queryString] = url.split('?');
-    if (!queryString) {
+    const queryStart = url.indexOf('?');
+    if (queryStart === -1) {
         return {};
     }
+    const queryString = url.slice(queryStart + 1).split('#', 1)[0] ?? '';
     const params = new URLSearchParams(queryString);
     const result: Record<string, string> = {};
     for (const [key, value] of params) {
@@ -48,17 +49,27 @@ export const buildQueryString = (params: Record<string, string | number>): strin
 };
 
 const removeQueryParamCore = (url: string, param: string): string => {
-    const [base, query] = url.split('?');
-    if (!query || !base) {
+    const queryStart = url.indexOf('?');
+    if (queryStart === -1) {
         return url;
     }
+    const hashStart = url.indexOf('#', queryStart);
+    let suffix = '';
+    let queryEnd = url.length;
+    if (hashStart !== -1) {
+        suffix = url.slice(hashStart);
+        queryEnd = hashStart;
+    }
+    const query = url.slice(queryStart + 1, queryEnd);
     const params = new URLSearchParams(query);
+    if (!params.has(param)) return url;
     params.delete(param);
     const newQuery = params.toString();
+    const base = url.slice(0, queryStart);
     if (newQuery) {
-        return `${base}?${newQuery}`;
+        return `${base}?${newQuery}${suffix}`;
     }
-    return base;
+    return `${base}${suffix}`;
 };
 
 /**

@@ -242,6 +242,15 @@ describe('lruCache', () => {
             expect(testCache.get('')).toBe('empty');
         });
 
+        it('should evict an empty string key at capacity', () => {
+            const smallCache = lruCache<string>(1, 1000);
+            smallCache.set('', 'empty');
+            smallCache.set('next', 'next');
+            expect(smallCache.size).toBe(1);
+            expect(smallCache.get('')).toBeNull();
+            expect(smallCache.get('next')).toBe('next');
+        });
+
         it('should handle complex objects', () => {
             interface Data {
                 list: number[];
@@ -290,6 +299,24 @@ describe('withCache', () => {
         const result2 = await cachedFn(5);
         expect(result2).toStrictEqual({ cached: true, result: 10 });
         expect(callCount.current).toBe(1);
+    });
+
+    it('deduplicates concurrent calls for the same key', async () => {
+        let callCount = 0;
+        let resolveResult: ((value: number) => void) | undefined;
+        const fn = (): Promise<number> => {
+            callCount += 1;
+            return new Promise(resolve => {
+                resolveResult = resolve;
+            });
+        };
+        const cachedFn = withCache(fn, createTestCache(), () => 'shared');
+        const first = cachedFn();
+        const second = cachedFn();
+        expect(callCount).toBe(1);
+        resolveResult?.(42);
+        await expect(first).resolves.toStrictEqual({ cached: false, result: 42 });
+        await expect(second).resolves.toStrictEqual({ cached: true, result: 42 });
     });
 
     it('should use different cache keys for different arguments', async () => {

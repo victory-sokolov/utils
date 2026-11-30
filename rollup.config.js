@@ -67,6 +67,15 @@ export default [
         plugins: [dts({ respectExternal: true })],
     })),
     {
+        input: 'src/node/index.ts',
+        output: [
+            { file: 'dist/node/index.d.mts', format: 'esm' },
+            { file: 'dist/node/index.d.ts', format: 'esm' },
+            { file: 'dist/node/index.d.cts', format: 'cjs' },
+        ],
+        plugins: [dts({ respectExternal: true })],
+    },
+    {
         external: ['fs', 'path'],
         input: 'src/node/index.ts',
         output: [
@@ -76,7 +85,7 @@ export default [
                 sourcemap: true,
             },
             {
-                file: 'dist/node/index.esm',
+                file: 'dist/node/index.mjs',
                 format: 'esm',
                 sourcemap: true,
             },

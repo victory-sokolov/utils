@@ -178,7 +178,7 @@ const isValid = isEmail('test@example.com'); // true
 
 ## Browser Support
 
-This library supports all modern browsers and Node.js 14+. For older browsers, you may need to include polyfills for:
+This library supports all modern browsers and Node.js 20+. For older browsers, you may need to include polyfills for:
 
 - `Array.prototype.flat` (or use the provided `flattenArray` function)
 - `Object.entries`

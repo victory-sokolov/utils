@@ -49,17 +49,21 @@ describe('browser utilities', () => {
     });
 
     afterEach(() => {
+        vi.useRealTimers();
         vi.restoreAllMocks();
         document.createElement = originalCreateElement;
     });
 
     describe('dataToFile', () => {
         it('should create an anchor element, set attributes, click, and revoke URL', () => {
+            vi.useFakeTimers();
             const content = new ArrayBuffer(8);
             const fileName = 'test.txt';
             const contentType = 'text/plain';
 
             dataToFile(content, fileName, contentType);
+            expect(revokeObjectURLSpy).not.toHaveBeenCalled();
+            vi.runOnlyPendingTimers();
 
             expect(document.createElement).toHaveBeenCalledWith('a');
             expect(createObjectURLSpy).toHaveBeenCalledWith(expect.any(Blob));

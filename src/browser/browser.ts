@@ -1,5 +1,3 @@
-import type { RecordObject } from '@/types';
-
 type DeviceType = 'Mobile' | 'Desktop';
 
 const devices = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i;
@@ -13,10 +11,11 @@ const devices = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i
 export const dataToFile = (content: ArrayBuffer, fileName: string, contentType: string): void => {
     const anchor = document.createElement('a');
     const file = new Blob([content], { type: contentType });
-    anchor.href = URL.createObjectURL(file);
+    const objectUrl = URL.createObjectURL(file);
+    anchor.href = objectUrl;
     anchor.download = fileName;
     anchor.click();
-    URL.revokeObjectURL(anchor.href);
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 0);
 };
 
 /**
@@ -60,7 +59,7 @@ export const getOs = (): string => {
  * @param obj Object to export
  * @param fileName output file name
  */
-export const downloadAsJson = (obj: RecordObject, fileName: string): void => {
+export const downloadAsJson = (obj: Record<string, unknown>, fileName: string): void => {
     const dataStr = `data:text/json;charset=utf-8,${encodeURIComponent(JSON.stringify(obj))}`;
     const downloadAnchorNode = document.createElement('a');
     downloadAnchorNode.setAttribute('href', dataStr);

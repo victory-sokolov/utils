@@ -46,16 +46,19 @@ export const removeItem = <T>(array: Collection<T>, values: T[]): Collection<T> 
  * @returns Array with randomly selected unique items
  */
 export const randomItem = <T>(arr: T[], count: number): T[] => {
-    if (!arr || arr.length === 0) {
+    if (!arr || arr.length === 0 || count <= 0) {
         return [];
     }
-    if (count === 0 || count >= arr.length) {
+    if (count >= arr.length) {
         return [...arr];
     }
 
-    // Create a shuffled copy and take the first 'count' items for uniqueness
-    const shuffled = [...arr].toSorted(() => Math.random() - 0.5);
-    return shuffled.slice(0, count);
+    const shuffled = [...arr];
+    for (let index = shuffled.length - 1; index > 0; index -= 1) {
+        const swapIndex = Math.floor(Math.random() * (index + 1));
+        [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex] as T, shuffled[index] as T];
+    }
+    return shuffled.slice(0, Math.floor(count));
 };
 
 /**
@@ -307,7 +310,7 @@ export const median = (arr: number[]): number => {
  */
 export const intersection = <T>(arr1: T[], arr2: T[]): T[] => {
     const set = new Set(arr1);
-    return arr2.filter(item => set.has(item));
+    return [...new Set(arr2)].filter(item => set.has(item));
 };
 
 /**

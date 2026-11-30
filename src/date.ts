@@ -64,7 +64,8 @@ export const getWeekLastDay = (date: Date): Date => {
  * @returns First day of the week
  */
 export const getWeekFirstDay = (date: Date): Date => {
-    const weekFirstDayInMilliseconds = date.getTime() - (date.getDay() - 1) * 86_400_000;
+    const daysSinceMonday = (date.getDay() + 6) % 7;
+    const weekFirstDayInMilliseconds = date.getTime() - daysSinceMonday * 86_400_000;
     const weekFirstDay = new Date(weekFirstDayInMilliseconds);
     return weekFirstDay;
 };
@@ -104,8 +105,8 @@ export const isWeekday = (date: Date): boolean => date.getDay() % 6 !== 0;
  * @returns Long date format
  */
 export const toLongDate = (date: string): string => {
-    if (!Date.parse(date)) {
-        throw new Error(`Invalid date provided: ${date}`);
+    if (Number.isNaN(Date.parse(date))) {
+        throw new TypeError(`Invalid date provided: ${date}`);
     }
     return new Date(date).toLocaleDateString('en-US', {
         day: 'numeric',

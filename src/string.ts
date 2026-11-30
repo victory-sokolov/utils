@@ -93,8 +93,8 @@ export const isValidUUID = (id: string): boolean => {
  * @returns HEX code
  */
 export const randomHexColorCode = (): string => {
-    const hexValue = (Math.random() * 0xf_ff_ff * 1_000_000).toString(16);
-    return `#${hexValue.slice(0, 6)}`;
+    const hexValue = Math.floor(Math.random() * 16_777_216).toString(16);
+    return `#${hexValue.padStart(6, '0')}`;
 };
 
 /**
