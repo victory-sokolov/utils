@@ -35,7 +35,8 @@ export const isBoolean = (val: unknown): val is boolean => typeof val === 'boole
  * @param val - The value to check
  * @returns True if the value is a function
  */
-export const isFunction = <T>(val: T): val is T => typeof val === 'function';
+export const isFunction = (val: unknown): val is (...args: never[]) => unknown =>
+    typeof val === 'function';
 
 /**
  * Check if a value is a number

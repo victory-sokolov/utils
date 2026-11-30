@@ -53,6 +53,12 @@ describe('getQueryParams', () => {
     it('should handle URL without query string', () => {
         expect(getQueryParams('https://example.com?')).toEqual({});
     });
+
+    it('preserves question marks in query values and ignores fragments', () => {
+        expect(getQueryParams('https://example.com/?next=/a?b=c#section')).toEqual({
+            next: '/a?b=c',
+        });
+    });
 });
 
 describe('buildQueryString', () => {
@@ -84,6 +90,12 @@ describe('removeQueryParam', () => {
 
     it('should handle URL without query string', () => {
         expect(removeQueryParam('https://example.com', 'foo')).toBe('https://example.com');
+    });
+
+    it('preserves fragments and query values containing question marks', () => {
+        expect(removeQueryParam('https://example.com/?foo=1&next=/a?b=c#section', 'foo')).toBe(
+            'https://example.com/?next=%2Fa%3Fb%3Dc#section',
+        );
     });
 });
 

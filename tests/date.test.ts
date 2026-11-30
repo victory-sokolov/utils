@@ -63,6 +63,12 @@ describe('test date utils', () => {
                 new Date(2022, 11, 26).getTime(),
             );
         });
+
+        it('returns the preceding Monday for Sunday dates', () => {
+            expect(getWeekFirstDay(new Date(2022, 11, 25)).getTime()).toBe(
+                new Date(2022, 11, 19).getTime(),
+            );
+        });
     });
 
     describe('getMonthLastDay', () => {
