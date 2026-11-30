@@ -56,7 +56,9 @@ export const randomItem = <T>(arr: T[], count: number): T[] => {
     const shuffled = [...arr];
     for (let index = shuffled.length - 1; index > 0; index -= 1) {
         const swapIndex = Math.floor(Math.random() * (index + 1));
-        [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex] as T, shuffled[index] as T];
+        const currentValue = shuffled[index] as T;
+        shuffled[index] = shuffled[swapIndex] as T;
+        shuffled[swapIndex] = currentValue;
     }
     return shuffled.slice(0, Math.floor(count));
 };
