@@ -1,3 +1,9 @@
+## [1.5.1](https://github.com/victory-sokolov/utils/compare/v1.5.0...v1.5.1) (2026-12-01)
+
+### Bug Fixes
+
+* address utility behavior and type exports ([67109ba](https://github.com/victory-sokolov/utils/commit/67109ba62521cc6df815ff951303bd048b6f66aa))
+
 # [1.5.0](https://github.com/victory-sokolov/utils/compare/v1.4.2...v1.5.0) (2026-06-29)
 
 
