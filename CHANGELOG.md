@@ -1,3 +1,9 @@
+# [1.6.0](https://github.com/victory-sokolov/utils/compare/v1.5.1...v1.6.0) (2026-12-03)
+
+### Features
+
+* add CSV serialization and uniqueBy ([eca4270](https://github.com/victory-sokolov/utils/commit/eca4270e86b98aec77fdae55744f1b541d1fa7df))
+
 ## [1.5.1](https://github.com/victory-sokolov/utils/compare/v1.5.0...v1.5.1) (2026-12-01)
 
 ### Bug Fixes
