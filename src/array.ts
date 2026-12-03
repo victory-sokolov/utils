@@ -30,6 +30,22 @@ export const flattenArray = <T>(listOfArrays: readonly T[]): T[] => {
  */
 export const unique = <T>(array: readonly T[]): Collection<T> => [...new Set(array)];
 
+/** Get the first item for each selected key, preserving input order. */
+export const uniqueBy = <T, K>(items: readonly T[], selectKey: (item: T) => K): T[] => {
+    const seen = new Set<K>();
+    const result: T[] = [];
+
+    for (const item of items) {
+        const key = selectKey(item);
+        if (!seen.has(key)) {
+            seen.add(key);
+            result.push(item);
+        }
+    }
+
+    return result;
+};
+
 /**
  * Remove item from array by value
  * @param array - The array to remove items from
