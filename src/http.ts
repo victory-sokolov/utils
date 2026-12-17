@@ -10,10 +10,14 @@ export interface FetchResult<T> {
 
 const fetchBody = async <T>(
     url: string,
-    { timeout = 30_000, formatHttpError, signal, ...options }: FetchOptions,
+    options: FetchOptions,
     readBody: (response: Response) => Promise<T>,
 ): Promise<T> => {
+    const { timeout = 30_000, formatHttpError, signal } = options;
     const controller = new AbortController();
+    const requestOptions = Object.assign({}, options, { signal: controller.signal });
+    delete requestOptions.timeout;
+    delete requestOptions.formatHttpError;
     const abort = (): void => controller.abort(signal?.reason);
     if (signal?.aborted) {
         abort();
@@ -23,7 +27,7 @@ const fetchBody = async <T>(
     const timeoutId = setTimeout(() => controller.abort(), timeout);
 
     try {
-        const response = await fetch(url, { ...options, signal: controller.signal });
+        const response = await fetch(url, requestOptions);
         if (!response.ok) {
             throw new Error(
                 formatHttpError?.(response) ?? `HTTP ${response.status}: ${response.statusText}`,
@@ -37,7 +41,7 @@ const fetchBody = async <T>(
 };
 
 /** Fetch a successful JSON response with a timeout covering headers and body. */
-export const fetchJson = async <T>(
+export const fetchJson = <T>(
     url: string,
     options: FetchOptions = {},
 ): Promise<FetchResult<T>> =>
@@ -47,7 +51,7 @@ export const fetchJson = async <T>(
     });
 
 /** Fetch a successful text response with a timeout covering headers and body. */
-export const fetchText = async (url: string, options: FetchOptions = {}): Promise<string> =>
+export const fetchText = (url: string, options: FetchOptions = {}): Promise<string> =>
     fetchBody(url, options, response => response.text());
 
 /** Calculate capped exponential retry delay, starting with attempt zero. */
@@ -70,19 +74,20 @@ export const parseRetryAfter = (
 ): number | undefined => {
     const header = value?.trim();
     if (!header) {
-        return undefined;
+        return;
     }
 
     if (delaySecondsPattern.test(header)) {
         const delay = Number(header) * 1000;
-        return delay <= Number.MAX_SAFE_INTEGER ? delay : undefined;
+        if (delay <= Number.MAX_SAFE_INTEGER) return delay;
+        return;
     }
 
     if (httpDatePattern.test(header)) {
         const timestamp = Date.parse(header);
-        return new Date(timestamp).toUTCString().toLowerCase() === header.toLowerCase()
-            ? Math.max(0, timestamp - now)
-            : undefined;
+        if (new Date(timestamp).toUTCString().toLowerCase() === header.toLowerCase()) {
+            return Math.max(0, timestamp - now);
+        }
     }
-    return undefined;
+    return;
 };
