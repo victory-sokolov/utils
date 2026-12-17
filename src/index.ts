@@ -9,6 +9,7 @@ export * from './date';
 export * from './function';
 export * from './html';
 export * from './http-status';
+export * from './http';
 export * from './is';
 export * from './ip';
 export * from './number';
