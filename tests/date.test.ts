@@ -390,6 +390,18 @@ describe('addDays', () => {
     it('rejects fractional days', () => {
         expect(() => addDays(new Date(2026, 11, 31), 0.5)).toThrow();
     });
+
+    it('preserves the instant when adding zero days during a rollback', () => {
+        vi.stubEnv('TZ', 'America/Santiago');
+        try {
+            const date = new Date('2026-04-05T03:30:00Z');
+            const result = addDays(date, 0);
+            expect(result).not.toBe(date);
+            expect(result.toISOString()).toBe('2026-04-05T03:30:00.000Z');
+        } finally {
+            vi.unstubAllEnvs();
+        }
+    });
 });
 
 describe('daysBetween', () => {
@@ -414,6 +426,17 @@ describe('endOfDay', () => {
         const date = new Date(2026, 11, 31, 12);
         expect(endOfDay(date)).toEqual(new Date(2026, 11, 31, 23, 59, 59, 999));
         expect(date.getHours()).toBe(12);
+    });
+
+    it('includes the repeated hour before a midnight rollback', () => {
+        vi.stubEnv('TZ', 'America/Santiago');
+        try {
+            const date = new Date('2026-04-04T15:00:00Z');
+            expect(endOfDay(date).toISOString()).toBe('2026-04-05T03:59:59.999Z');
+            expect(date.toISOString()).toBe('2026-04-04T15:00:00.000Z');
+        } finally {
+            vi.unstubAllEnvs();
+        }
     });
 });
 

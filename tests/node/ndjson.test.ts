@@ -35,4 +35,18 @@ describe('streamNdjson', () => {
         await expect(streamNdjson(file).next()).rejects.toThrow('Line 1');
         await expect(streamNdjson(path.join(dir, 'missing')).next()).rejects.toThrow('ENOENT');
     });
+
+    it('streams records spanning multiple chunks and an unterminated final line', async () => {
+        const file = path.join(dir, 'large.ndjson');
+        const value = 'é'.repeat(100_000);
+        await writeFile(file, `${JSON.stringify(value)}\r\n\n${JSON.stringify(value)}`);
+        const rows = [];
+        for await (const row of streamNdjson(file)) {
+            rows.push(row);
+        }
+        expect(rows).toEqual([
+            { lineNumber: 1, value },
+            { lineNumber: 3, value },
+        ]);
+    });
 });

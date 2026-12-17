@@ -309,7 +309,7 @@ export const formatDuration = (milliseconds: number): string => {
 export const addDays = (date: Date, days: number): Date => {
     if (!Number.isInteger(days)) throw new RangeError('Days must be an integer');
     const result = new Date(date);
-    result.setDate(result.getDate() + days);
+    if (days !== 0) result.setDate(result.getDate() + days);
     return result;
 };
 
@@ -332,9 +332,10 @@ export const startOfDay = (date: Date): Date => {
 
 /** Return the last millisecond of the local calendar day. */
 export const endOfDay = (date: Date): Date => {
-    const result = new Date(date);
-    result.setHours(23, 59, 59, 999);
-    return result;
+    const result = startOfDay(date);
+    result.setDate(result.getDate() + 1);
+    result.setHours(0, 0, 0, 0);
+    return new Date(result.getTime() - 1);
 };
 
 /** Format a date using explicit Intl options and locale. */
