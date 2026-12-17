@@ -4,8 +4,12 @@ import {
     buildQueryString,
     getQueryParams,
     getUrlDomain,
+    isExternalUrl,
     isValidUrl,
+    joinUrl,
+    normalizeUrl,
     removeQueryParam,
+    removeTrackingParams,
 } from '../src/url';
 
 describe('addTrailingSlash', () => {
@@ -106,5 +110,40 @@ describe('getUrlDomain', () => {
 
     it('should return empty string for invalid URL', () => {
         expect(getUrlDomain('not-a-url')).toBe('');
+    });
+});
+
+describe('normalizeUrl', () => {
+    it('normalizes absolute HTTP(S) URLs', () => {
+        expect(normalizeUrl(' HTTPS://Example.com:443/a ')).toBe('https://example.com/a');
+    });
+
+    it('rejects non-HTTP(S) URLs', () => {
+        expect(() => normalizeUrl('file:///tmp/a')).toThrow();
+    });
+});
+
+describe('joinUrl', () => {
+    it('joins path segments and preserves query parameters and fragments', () => {
+        expect(joinUrl('https://example.com/api?x=1#h', '/v1/', 'users')).toBe(
+            'https://example.com/api/v1/users?x=1#h',
+        );
+    });
+});
+
+describe('removeTrackingParams', () => {
+    it('removes tracking parameters and preserves other query parameters and fragments', () => {
+        expect(removeTrackingParams('https://example.com/?utm_source=x&gclid=y&id=1#h')).toBe(
+            'https://example.com/?id=1#h',
+        );
+    });
+});
+
+describe('isExternalUrl', () => {
+    it('compares HTTP(S) origins and ignores invalid or non-HTTP(S) links', () => {
+        expect(isExternalUrl('/x', 'https://example.com')).toBe(false);
+        expect(isExternalUrl('//other.com', 'https://example.com')).toBe(true);
+        expect(isExternalUrl('mailto:a@example.com', 'https://example.com')).toBe(false);
+        expect(isExternalUrl('x', 'invalid')).toBe(false);
     });
 });

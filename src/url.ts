@@ -99,3 +99,47 @@ export const getUrlDomain = (url: string): string => {
         return '';
     }
 };
+
+/** Normalize an absolute HTTP(S) URL using the standard URL parser. */
+export const normalizeUrl = (value: string): string => {
+    const url = new URL(value.trim());
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+        throw new TypeError('Expected an HTTP(S) URL');
+    }
+    return url.href;
+};
+
+/** Join path segments onto an HTTP(S) base, preserving its query and fragment. */
+export const joinUrl = (base: string, ...segments: string[]): string => {
+    const url = new URL(normalizeUrl(base));
+    const suffix = segments.map(segment => segment.replaceAll(/^\/+|\/+$/g, '')).filter(Boolean);
+    if (suffix.length > 0) {
+        url.pathname = [url.pathname.replace(/\/+$/, ''), ...suffix].join('/');
+    }
+    return url.href;
+};
+
+/** Remove common marketing parameters without removing unrelated query values. */
+export const removeTrackingParams = (value: string): string => {
+    const url = new URL(normalizeUrl(value));
+    const tracking = new Set(['gclid', 'fbclid', 'msclkid', 'dclid', 'ttclid', 'mc_cid', 'mc_eid']);
+    // Snapshot keys before deleting parameters to avoid skipping adjacent entries.
+    const keys = new Set(url.searchParams.keys());
+    for (const key of keys) {
+        if (key.toLowerCase().startsWith('utm_') || tracking.has(key.toLowerCase())) {
+            url.searchParams.delete(key);
+        }
+    }
+    return url.href;
+};
+
+/** Check whether an HTTP(S) link resolves to a different origin from the base. */
+export const isExternalUrl = (value: string, base: string): boolean => {
+    try {
+        const origin = new URL(normalizeUrl(base));
+        const url = new URL(value, origin);
+        return ['http:', 'https:'].includes(url.protocol) && url.origin !== origin.origin;
+    } catch {
+        return false;
+    }
+};

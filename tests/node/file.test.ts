@@ -1,7 +1,16 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import * as fs from 'node:fs/promises';
 import * as fsSync from 'node:fs';
-import { createDirIfNotExists, isFileExists, readDirRecursive } from '../../src/node/file';
+import {
+    atomicWriteFile,
+    createDirIfNotExists,
+    getDirectorySize,
+    getFileAge,
+    isFileExists,
+    readDirRecursive,
+    readJsonFile,
+    writeJsonFile,
+} from '../../src/node/file';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
 
@@ -84,5 +93,44 @@ describe('createDirIfNotExists', () => {
         expect(() => createDirIfNotExists(testDir)).not.toThrow();
 
         fsSync.rmSync(testDir, { recursive: true, force: true });
+    });
+});
+
+describe('file and directory operations', () => {
+    let dir: string;
+
+    beforeEach(async () => {
+        dir = await fs.mkdtemp(path.join(tmpdir(), 'utils-'));
+    });
+
+    afterEach(async () => {
+        await fs.rm(dir, { recursive: true, force: true });
+    });
+
+    it('atomically writes and reads JSON', async () => {
+        const file = path.join(dir, 'data.json');
+        await writeJsonFile(file, { a: 1 });
+        expect(await readJsonFile(file)).toEqual({ a: 1 });
+        await atomicWriteFile(file, '{"a":2}');
+        expect(await readJsonFile(file)).toEqual({ a: 2 });
+        await expect(writeJsonFile(file, undefined)).rejects.toThrow();
+        await expect(readJsonFile(path.join(dir, 'missing'))).rejects.toThrow();
+    });
+
+    it('returns the file age in milliseconds', async () => {
+        const file = path.join(dir, 'data.txt');
+        await fs.writeFile(file, 'data');
+        const info = await fs.stat(file);
+        expect(await getFileAge(file, info.mtimeMs + 1000)).toBe(1000);
+        expect(await getFileAge(file, info.mtimeMs - 1000)).toBe(0);
+    });
+
+    it('counts nested files without following symlinks', async () => {
+        await fs.mkdir(path.join(dir, 'child'));
+        await fs.writeFile(path.join(dir, 'a'), 'abc');
+        await fs.writeFile(path.join(dir, 'child', 'b'), 'de');
+        await fs.symlink(dir, path.join(dir, 'child', 'loop'));
+        expect(await getDirectorySize(dir)).toBe(5);
+        await expect(getDirectorySize(path.join(dir, 'a'))).rejects.toThrow();
     });
 });

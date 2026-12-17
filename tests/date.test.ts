@@ -1,11 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
+    addDays,
     cronToDateTime,
     dateRangeGenerator,
     dateTimeToCron,
     dateWithTimeStamp,
+    daysBetween,
+    endOfDay,
     formatDate,
+    formatDuration,
+    formatLocalizedDate,
     getMonthFirstDay,
     getMonthLastDay,
     getMonthList,
@@ -14,6 +19,7 @@ import {
     getWeekLastDay,
     isWeekday,
     secondsInDays,
+    startOfDay,
     timeAgo,
     timestamp,
     timestampIso,
@@ -369,5 +375,83 @@ describe('test date utils', () => {
             const result = toUtc(dateObj);
             expect(result).toBe(dateObj.toISOString());
         });
+    });
+});
+
+describe('addDays', () => {
+    it('adds calendar days across a year boundary without mutating the input', () => {
+        const date = new Date(2026, 11, 31, 12);
+        const next = addDays(date, 1);
+        expect(next.getFullYear()).toBe(2027);
+        expect(next.getDate()).toBe(1);
+        expect(date.getDate()).toBe(31);
+    });
+
+    it('rejects fractional days', () => {
+        expect(() => addDays(new Date(2026, 11, 31), 0.5)).toThrow();
+    });
+
+    it('preserves the instant when adding zero days during a rollback', () => {
+        vi.stubEnv('TZ', 'America/Santiago');
+        try {
+            const date = new Date('2026-04-05T03:30:00Z');
+            const result = addDays(date, 0);
+            expect(result).not.toBe(date);
+            expect(result.toISOString()).toBe('2026-04-05T03:30:00.000Z');
+        } finally {
+            vi.unstubAllEnvs();
+        }
+    });
+});
+
+describe('daysBetween', () => {
+    it('returns the signed difference between calendar dates', () => {
+        const date = new Date(2026, 11, 31, 12);
+        const next = addDays(date, 1);
+        expect(daysBetween(date, next)).toBe(1);
+        expect(daysBetween(next, date)).toBe(-1);
+    });
+});
+
+describe('startOfDay', () => {
+    it('returns local midnight without mutating the input', () => {
+        const date = new Date(2026, 11, 31, 12);
+        expect(startOfDay(date)).toEqual(new Date(2026, 11, 31));
+        expect(date.getHours()).toBe(12);
+    });
+});
+
+describe('endOfDay', () => {
+    it('returns the final millisecond of the local day', () => {
+        const date = new Date(2026, 11, 31, 12);
+        expect(endOfDay(date)).toEqual(new Date(2026, 11, 31, 23, 59, 59, 999));
+        expect(date.getHours()).toBe(12);
+    });
+
+    it('includes the repeated hour before a midnight rollback', () => {
+        vi.stubEnv('TZ', 'America/Santiago');
+        try {
+            const date = new Date('2026-04-04T15:00:00Z');
+            expect(endOfDay(date).toISOString()).toBe('2026-04-05T03:59:59.999Z');
+            expect(date.toISOString()).toBe('2026-04-04T15:00:00.000Z');
+        } finally {
+            vi.unstubAllEnvs();
+        }
+    });
+});
+
+describe('formatDuration', () => {
+    it('formats milliseconds into a compact duration', () => {
+        expect(formatDuration(90_061_000)).toBe('1d 1h 1m 1s');
+        expect(formatDuration(0)).toBe('0s');
+        expect(() => formatDuration(-1)).toThrow();
+    });
+});
+
+describe('formatLocalizedDate', () => {
+    it('formats a date using explicit Intl options', () => {
+        expect(
+            formatLocalizedDate('2026-01-01T00:00:00Z', { year: 'numeric', timeZone: 'UTC' }),
+        ).toBe('2026');
     });
 });
