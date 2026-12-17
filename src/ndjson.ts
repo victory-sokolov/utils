@@ -3,7 +3,9 @@ export interface NdjsonLine {
     lineNumber: number;
 }
 
-export type NdjsonOptions = { onInvalid?: 'throw' | 'skip' };
+export interface NdjsonOptions {
+    onInvalid?: 'throw' | 'skip';
+}
 
 /** Parse one nonblank line, reporting the original line number on error. */
 export const parseNdjsonLine = (
@@ -12,14 +14,14 @@ export const parseNdjsonLine = (
     { onInvalid = 'throw' }: NdjsonOptions = {},
 ): NdjsonLine | undefined => {
     const line = rawLine.trim();
-    if (!line) return undefined;
+    if (!line) return;
     try {
         return { lineNumber, value: JSON.parse(line) as unknown };
     } catch (error) {
         if (onInvalid === 'throw') {
             throw new Error(`Line ${lineNumber}: invalid JSON`, { cause: error });
         }
-        return undefined;
+        return;
     }
 };
 

@@ -112,9 +112,9 @@ export const normalizeUrl = (value: string): string => {
 /** Join path segments onto an HTTP(S) base, preserving its query and fragment. */
 export const joinUrl = (base: string, ...segments: string[]): string => {
     const url = new URL(normalizeUrl(base));
-    const suffix = segments.map(segment => segment.replace(/^\\/+|\\/+$/g, '')).filter(Boolean);
+    const suffix = segments.map(segment => segment.replace(/^\/+|\/+$/g, '')).filter(Boolean);
     if (suffix.length > 0) {
-        url.pathname = [url.pathname.replace(/\\/+$/, ''), ...suffix].join('/');
+        url.pathname = [url.pathname.replace(/\/+$/, ''), ...suffix].join('/');
     }
     return url.href;
 };
