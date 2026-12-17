@@ -127,7 +127,7 @@ export const removeTrackingParams = (value: string): string => {
     const url = new URL(normalizeUrl(value));
     const tracking = new Set(['gclid', 'fbclid', 'msclkid', 'dclid', 'ttclid', 'mc_cid', 'mc_eid']);
     // Snapshot keys before deleting parameters to avoid skipping adjacent entries.
-    const keys = Array.from(url.searchParams.keys());
+    const keys = new Set(url.searchParams.keys());
     for (const key of keys) {
         if (key.toLowerCase().startsWith('utm_') || tracking.has(key.toLowerCase())) {
             url.searchParams.delete(key);
