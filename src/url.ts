@@ -119,9 +119,6 @@ export const joinUrl = (base: string, ...segments: string[]): string => {
     return url.href;
 };
 
-/** Alias for the existing hostname extractor. */
-export const extractDomain = getUrlDomain;
-
 /** Remove common marketing parameters without removing unrelated query values. */
 export const removeTrackingParams = (value: string): string => {
     const url = new URL(normalizeUrl(value));
