@@ -15,8 +15,9 @@ const fetchBody = async <T>(
 ): Promise<T> => {
     const { timeout = 30_000, formatHttpError, signal } = options;
     const controller = new AbortController();
-    const requestOptions: FetchOptions = {};
-    Object.assign(requestOptions, options, { signal: controller.signal });
+    // Object spread is supported by our ES2018 target and avoids mutating caller options.
+    // oxlint-disable-next-line oxc/no-rest-spread-properties
+    const requestOptions = { ...options, signal: controller.signal };
     delete requestOptions.timeout;
     delete requestOptions.formatHttpError;
     const abort = (): void => controller.abort(signal?.reason);
