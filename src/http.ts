@@ -43,10 +43,7 @@ const fetchBody = async <T>(
 };
 
 /** Fetch a successful JSON response with a timeout covering headers and body. */
-export const fetchJson = <T>(
-    url: string,
-    options: FetchOptions = {},
-): Promise<FetchResult<T>> =>
+export const fetchJson = <T>(url: string, options: FetchOptions = {}): Promise<FetchResult<T>> =>
     fetchBody(url, options, async response => {
         const data = (await response.json()) as T;
         return { data, response };

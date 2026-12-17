@@ -33,7 +33,9 @@ describe('fetchJson and fetchText', () => {
         );
         await expect(fetchText('https://example.com')).rejects.toThrow('HTTP 429: Busy');
         await expect(
-            fetchJson('https://example.com', { formatHttpError: result => 'Retry ' + result.status }),
+            fetchJson('https://example.com', {
+                formatHttpError: result => 'Retry ' + result.status,
+            }),
         ).rejects.toThrow('Retry 429');
     });
 
@@ -45,15 +47,18 @@ describe('fetchJson and fetchText', () => {
     it('honors caller cancellation, including already-aborted signals', async () => {
         vi.stubGlobal(
             'fetch',
-            vi.fn((_url: string, options: RequestInit) =>
-                new Promise<Response>((_resolve, reject) => {
-                    const signal = options.signal;
-                    if (signal?.aborted) {
-                        reject(signal.reason);
-                    } else {
-                        signal?.addEventListener('abort', () => reject(signal.reason), { once: true });
-                    }
-                }),
+            vi.fn(
+                (_url: string, options: RequestInit) =>
+                    new Promise<Response>((_resolve, reject) => {
+                        const signal = options.signal;
+                        if (signal?.aborted) {
+                            reject(signal.reason);
+                        } else {
+                            signal?.addEventListener('abort', () => reject(signal.reason), {
+                                once: true,
+                            });
+                        }
+                    }),
             ),
         );
         const controller = new AbortController();
@@ -61,7 +66,9 @@ describe('fetchJson and fetchText', () => {
         const pending = fetchText('https://example.com', { signal: controller.signal });
         controller.abort(reason);
         await expect(pending).rejects.toBe(reason);
-        await expect(fetchText('https://example.com', { signal: controller.signal })).rejects.toBe(reason);
+        await expect(fetchText('https://example.com', { signal: controller.signal })).rejects.toBe(
+            reason,
+        );
     });
 
     it('enforces timeout during response body consumption', async () => {
@@ -106,10 +113,16 @@ describe('parseRetryAfter', () => {
         expect(parseRetryAfter('Thu, 03 Dec 2026 09:59:59 GMT', now)).toBe(0);
     });
 
-    it.each([null, undefined, '', '  ', '-1', 'invalid', '3 seconds', 'Fri, 03 Dec 2026 10:00:02 GMT'])(
-        'rejects invalid Retry-After value %s',
-        value => {
-            expect(parseRetryAfter(value, now)).toBeUndefined();
-        },
-    );
+    it.each([
+        null,
+        undefined,
+        '',
+        '  ',
+        '-1',
+        'invalid',
+        '3 seconds',
+        'Fri, 03 Dec 2026 10:00:02 GMT',
+    ])('rejects invalid Retry-After value %s', value => {
+        expect(parseRetryAfter(value, now)).toBeUndefined();
+    });
 });
