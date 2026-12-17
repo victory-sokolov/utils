@@ -15,7 +15,8 @@ const fetchBody = async <T>(
 ): Promise<T> => {
     const { timeout = 30_000, formatHttpError, signal } = options;
     const controller = new AbortController();
-    const requestOptions = Object.assign({}, options, { signal: controller.signal });
+    const requestOptions: FetchOptions = {};
+    Object.assign(requestOptions, options, { signal: controller.signal });
     delete requestOptions.timeout;
     delete requestOptions.formatHttpError;
     const abort = (): void => controller.abort(signal?.reason);
@@ -89,5 +90,4 @@ export const parseRetryAfter = (
             return Math.max(0, timestamp - now);
         }
     }
-    return;
 };
