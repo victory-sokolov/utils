@@ -1,3 +1,15 @@
+# [1.8.0](https://github.com/victory-sokolov/utils/compare/v1.7.0...v1.8.0) (2026-12-17)
+
+### Bug Fixes
+
+* align HTTP helpers with utility lint conventions ([893778c](https://github.com/victory-sokolov/utils/commit/893778c384e412f29809daafdda9afe163a4742f))
+* resolve conflicting object spread lint rules locally ([cd3c388](https://github.com/victory-sokolov/utils/commit/cd3c38819c71d187ce57ffd11c93bd3d70d5aee5))
+* resolve remaining HTTP utility lint warnings ([99daa5b](https://github.com/victory-sokolov/utils/commit/99daa5b1e814f267aaacdb6a3160715d8911f761))
+
+### Features
+
+* add framework-neutral HTTP and retry utilities ([31ccb86](https://github.com/victory-sokolov/utils/commit/31ccb86a9a0a3cab25eda6f587a171bfa7887ee9))
+
 # [1.7.0](https://github.com/victory-sokolov/utils/compare/v1.6.0...v1.7.0) (2026-12-17)
 
 ### Bug Fixes
