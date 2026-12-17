@@ -21,7 +21,6 @@ export const parseNdjsonLine = (
         if (onInvalid === 'throw') {
             throw new Error(`Line ${lineNumber}: invalid JSON`, { cause: error });
         }
-        return;
     }
 };
 

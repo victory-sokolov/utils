@@ -25,12 +25,7 @@ export const atomicWriteFile = async (filePath: string, data: string | Uint8Arra
 
 /** Serialize JSON and atomically replace a file; parent directory must exist. */
 export const writeJsonFile = async (filePath: string, data: unknown, pretty = true): Promise<void> => {
-    let content: string | undefined;
-    if (pretty) {
-        content = JSON.stringify(data, null, 2);
-    } else {
-        content = JSON.stringify(data);
-    }
+    const content = JSON.stringify(data, null, Number(pretty) * 2);
     if (typeof content !== 'string') throw new TypeError('Value is not JSON serializable');
     await atomicWriteFile(filePath, content);
 };
