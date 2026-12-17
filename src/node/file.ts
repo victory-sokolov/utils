@@ -60,8 +60,14 @@ export const readJsonFile = async (filePath: string): Promise<unknown> =>
     JSON.parse(await readFile(filePath, 'utf8')) as unknown;
 
 /** Write via a uniquely named temporary sibling and atomically rename it. */
-export const atomicWriteFile = async (filePath: string, data: string | Uint8Array): Promise<void> => {
-    const temp = path.join(path.dirname(filePath), `.${path.basename(filePath)}.${randomUUID()}.tmp`);
+export const atomicWriteFile = async (
+    filePath: string,
+    data: string | Uint8Array,
+): Promise<void> => {
+    const temp = path.join(
+        path.dirname(filePath),
+        `.${path.basename(filePath)}.${randomUUID()}.tmp`,
+    );
     const handle = await open(temp, 'wx', 0o600);
     try {
         try {
@@ -77,7 +83,11 @@ export const atomicWriteFile = async (filePath: string, data: string | Uint8Arra
 };
 
 /** Serialize JSON and atomically replace a file; parent directory must exist. */
-export const writeJsonFile = async (filePath: string, data: unknown, pretty = true): Promise<void> => {
+export const writeJsonFile = async (
+    filePath: string,
+    data: unknown,
+    pretty = true,
+): Promise<void> => {
     const content = JSON.stringify(data, null, Number(pretty) * 2);
     if (typeof content !== 'string') throw new TypeError('Value is not JSON serializable');
     await atomicWriteFile(filePath, content);

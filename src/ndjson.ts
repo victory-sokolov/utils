@@ -25,7 +25,10 @@ export const parseNdjsonLine = (
 };
 
 /** Parse newline-delimited JSON, retaining original line numbers. */
-export const parseNdjson = function* (text: string, options: NdjsonOptions = {}): Generator<NdjsonLine, void> {
+export const parseNdjson = function* (
+    text: string,
+    options: NdjsonOptions = {},
+): Generator<NdjsonLine, void> {
     for (const [index, rawLine] of text.split('\n').entries()) {
         const row = parseNdjsonLine(rawLine, index + 1, options);
         if (row) yield row;

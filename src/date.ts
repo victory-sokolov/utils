@@ -297,7 +297,12 @@ export const formatDuration = (milliseconds: number): string => {
     }
     let seconds = Math.floor(milliseconds / 1000);
     const parts: string[] = [];
-    for (const [size, label] of [[86_400, 'd'], [3600, 'h'], [60, 'm'], [1, 's']] as const) {
+    for (const [size, label] of [
+        [86_400, 'd'],
+        [3600, 'h'],
+        [60, 'm'],
+        [1, 's'],
+    ] as const) {
         const count = Math.floor(seconds / size);
         seconds %= size;
         if (count > 0) parts.push(`${count}${label}`);
