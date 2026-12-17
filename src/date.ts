@@ -289,3 +289,57 @@ export const toUtc = (date: string | Date): string => {
 
     return utcDate.toISOString();
 };
+
+/** Format elapsed milliseconds as compact days, hours, minutes and seconds. */
+export const formatDuration = (milliseconds: number): string => {
+    if (!Number.isFinite(milliseconds) || milliseconds < 0) {
+        throw new RangeError('Duration must be finite and non-negative');
+    }
+    let seconds = Math.floor(milliseconds / 1000);
+    const parts: string[] = [];
+    for (const [size, label] of [[86400, 'd'], [3600, 'h'], [60, 'm'], [1, 's']] as const) {
+        const count = Math.floor(seconds / size);
+        seconds %= size;
+        if (count > 0) parts.push(`${count}${label}`);
+    }
+    return parts.join(' ') || '0s';
+};
+
+/** Add local calendar days without mutating the input. */
+export const addDays = (date: Date, days: number): Date => {
+    if (!Number.isInteger(days)) throw new RangeError('Days must be an integer');
+    const result = new Date(date);
+    result.setDate(result.getDate() + days);
+    return result;
+};
+
+/** Signed difference between local calendar dates, independent of DST. */
+export const daysBetween = (start: Date, end: Date): number => {
+    const calendarTime = (date: Date): number => {
+        const result = new Date(0);
+        result.setUTCFullYear(date.getFullYear(), date.getMonth(), date.getDate());
+        return result.getTime();
+    };
+    return (calendarTime(end) - calendarTime(start)) / 86_400_000;
+};
+
+/** Return local midnight without modifying the input. */
+export const startOfDay = (date: Date): Date => {
+    const result = new Date(date);
+    result.setHours(0, 0, 0, 0);
+    return result;
+};
+
+/** Return the last millisecond of the local calendar day. */
+export const endOfDay = (date: Date): Date => {
+    const result = new Date(date);
+    result.setHours(23, 59, 59, 999);
+    return result;
+};
+
+/** Format a date using explicit Intl options and locale. */
+export const formatLocalizedDate = (
+    date: Date | string | number,
+    options?: Intl.DateTimeFormatOptions,
+    locale = 'en-US',
+): string => new Intl.DateTimeFormat(locale, options).format(new Date(date));
