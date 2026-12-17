@@ -1,3 +1,16 @@
+# [1.7.0](https://github.com/victory-sokolov/utils/compare/v1.6.0...v1.7.0) (2026-12-17)
+
+### Bug Fixes
+
+* resolve utility CI lint failures and propagate stream errors ([b8508f8](https://github.com/victory-sokolov/utils/commit/b8508f8c24644b09cac1f8b1c1d05d2fe1c49e4e))
+* satisfy strict utility lint rules ([15218a9](https://github.com/victory-sokolov/utils/commit/15218a912eaf90dc770252aae88a9350b0aeced2))
+* snapshot unique query keys before removal ([4ad872a](https://github.com/victory-sokolov/utils/commit/4ad872ad7c8dcbc8c0330d6fda6153695332ba32))
+* typecheck native async iterators without tslib ([cf695a6](https://github.com/victory-sokolov/utils/commit/cf695a6b6f0ac8255c92d79791119621f45e1410))
+
+### Features
+
+* add reusable URL, date, and filesystem utilities ([2311848](https://github.com/victory-sokolov/utils/commit/2311848db3e226068f432c5756c8f2f862911ac9))
+
 # [1.6.0](https://github.com/victory-sokolov/utils/compare/v1.5.1...v1.6.0) (2026-12-03)
 
 ### Features
