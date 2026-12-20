@@ -30,7 +30,7 @@ describe('browser utilities', () => {
         };
 
         originalCreateElement = document.createElement.bind(document);
-        document.createElement = vi.fn((tagName) => {
+        document.createElement = vi.fn(tagName => {
             if (tagName === 'a') {
                 return mockAnchor as any;
             }

@@ -86,7 +86,7 @@ describe('randomItem', () => {
         const result = randomItem(arr, 3);
         expect(result).toHaveLength(3);
         expect(new Set(result).size).toBe(3); // All unique
-        result.forEach((item) => expect(arr).toContain(item));
+        result.forEach(item => expect(arr).toContain(item));
     });
 });
 
@@ -161,7 +161,7 @@ describe('insertItemAtIndex', () => {
 
     it('inserts the item at the index returned by the callback', () => {
         const arr = [1, 2, 3];
-        const result = insertItemAtIndex((item) => item === 2, 4, arr);
+        const result = insertItemAtIndex(item => item === 2, 4, arr);
         expect(result).toStrictEqual([1, 4, 2, 3]);
     });
 
@@ -177,7 +177,7 @@ describe('insertItemAtIndex', () => {
         const result = insertItemAtIndex(5, 4, arr); // Index out of bounds
         expect(result).toStrictEqual(arr);
 
-        const resultCallback = insertItemAtIndex((item) => item === 99, 4, arr); // Item not found
+        const resultCallback = insertItemAtIndex(item => item === 99, 4, arr); // Item not found
         expect(resultCallback).toStrictEqual(arr);
     });
 });
@@ -220,7 +220,7 @@ describe('replaceItemAtIndex', () => {
         const result = replaceItemAtIndex(5, newValue, arr); // Index out of bounds
         expect(result).toStrictEqual(arr);
 
-        const resultCallback = replaceItemAtIndex((item) => item === 99, newValue, arr); // Item not found
+        const resultCallback = replaceItemAtIndex(item => item === 99, newValue, arr); // Item not found
         expect(resultCallback).toStrictEqual(arr);
     });
 });
@@ -236,7 +236,7 @@ describe('removeItemAtIndex', () => {
     it('removes item based on callback function', () => {
         const arr = [{ id: 1 }, { id: 2 }, { id: 3 }];
         const expected = [{ id: 1 }, { id: 3 }];
-        const result = removeItemAtIndex((item) => item.id === 2, arr);
+        const result = removeItemAtIndex(item => item.id === 2, arr);
         expect(result).toStrictEqual(expected);
     });
 
@@ -515,7 +515,7 @@ describe('groupBy', () => {
             { id: 2, type: 'b' },
             { id: 3, type: 'a' },
         ];
-        expect(groupBy(items, (item) => item.type)).toStrictEqual({
+        expect(groupBy(items, item => item.type)).toStrictEqual({
             a: [
                 { id: 1, type: 'a' },
                 { id: 3, type: 'a' },
@@ -526,7 +526,7 @@ describe('groupBy', () => {
 
     it('should group by numeric key', () => {
         expect(
-            groupBy([1, 2, 3, 4, 5], (n) => (n % 2 === 0 ? 'even' : 'odd')),
+            groupBy([1, 2, 3, 4, 5], n => (n % 2 === 0 ? 'even' : 'odd')),
         ).toStrictEqual({
             odd: [1, 3, 5],
             even: [2, 4],

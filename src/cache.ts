@@ -157,16 +157,16 @@ export const withCache = <TArgs extends unknown[], TResult>(
 
             const existing = inFlight.get(key);
             if (existing) {
-                return existing.then((result) => ({ cached: true, result }));
+                return existing.then(result => ({ cached: true, result }));
             }
 
-            const pending = fn(...args).then((result) => {
+            const pending = fn(...args).then(result => {
                 cacheInstance.set(key, { cached: false, result });
                 return result;
             });
             inFlight.set(key, pending);
             return pending
-                .then((result) => ({ cached: false, result }))
+                .then(result => ({ cached: false, result }))
                 .finally(() => inFlight.delete(key));
         };
     })();

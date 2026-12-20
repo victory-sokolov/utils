@@ -6,7 +6,7 @@ const SIZE_UNITS = ['KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'];
  * @returns Promise
  */
 export const wait = (ms: number): Promise<void> =>
-    new Promise((resolve) => {
+    new Promise(resolve => {
         setTimeout(resolve, ms);
     });
 

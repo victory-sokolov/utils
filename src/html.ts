@@ -41,7 +41,7 @@ export const escape = (str: string): string => {
     if (str && reHasUnescapedHtml.test(str)) {
         return str.replaceAll(
             reUnescapedHtml,
-            (chr) => htmlEscapes[chr as keyof typeof htmlEscapes],
+            chr => htmlEscapes[chr as keyof typeof htmlEscapes],
         );
     }
     return str || '';
@@ -54,7 +54,7 @@ export const escape = (str: string): string => {
  */
 export const unescape = (str: string): string => {
     if (str && reHasEscapedHtml.test(str)) {
-        return str.replaceAll(reEscapedHtml, (entity) => {
+        return str.replaceAll(reEscapedHtml, entity => {
             if (entity.startsWith('&#x')) {
                 return String.fromCodePoint(Number.parseInt(entity.slice(3, -1), 16));
             } else if (entity.startsWith('&#')) {

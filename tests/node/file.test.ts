@@ -26,8 +26,8 @@ describe('readDirRecursive', () => {
 
         const files = await readDirRecursive(testDir);
         expect(files.length).toBe(2);
-        expect(files.some((f) => f.endsWith('file1.txt'))).toBe(true);
-        expect(files.some((f) => f.endsWith('file2.txt'))).toBe(true);
+        expect(files.some(f => f.endsWith('file1.txt'))).toBe(true);
+        expect(files.some(f => f.endsWith('file2.txt'))).toBe(true);
 
         await fs.rm(testDir, { recursive: true, force: true });
     });
@@ -38,7 +38,7 @@ describe('readDirRecursive', () => {
         await fs.writeFile(path.join(testDir, 'a', 'b', 'c', 'deep.txt'), 'content');
 
         const files = await readDirRecursive(testDir);
-        expect(files.some((f) => f.endsWith('deep.txt'))).toBe(true);
+        expect(files.some(f => f.endsWith('deep.txt'))).toBe(true);
 
         await fs.rm(testDir, { recursive: true, force: true });
     });

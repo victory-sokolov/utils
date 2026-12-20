@@ -140,8 +140,8 @@ describe('cryptography', () => {
         const secretKey = 'this-is-a-very-secret-key-that-is-long-enough';
 
         const testRoundTrip = (originalText: string) => {
-            return encryptData(originalText, secretKey).then((encrypted) => {
-                return decryptData(encrypted, secretKey).then((decrypted) => {
+            return encryptData(originalText, secretKey).then(encrypted => {
+                return decryptData(encrypted, secretKey).then(decrypted => {
                     expect(encrypted).not.toStrictEqual(originalText);
                     expect(decrypted).toBe(originalText);
                 });
@@ -174,7 +174,7 @@ describe('cryptography', () => {
 
         it('should fail to decrypt with an incorrect secret key', () => {
             const originalText = 'Secret message';
-            return encryptData(originalText, secretKey).then((encrypted) => {
+            return encryptData(originalText, secretKey).then(encrypted => {
                 const wrongSecretKey = 'this-is-an-incorrect-secret-key!';
                 return expect(decryptData(encrypted, wrongSecretKey)).rejects.toThrow();
             });
@@ -182,7 +182,7 @@ describe('cryptography', () => {
 
         it('should fail to decrypt tampered encrypted data', () => {
             const originalText = 'Another secret';
-            return encryptData(originalText, secretKey).then((encrypted) => {
+            return encryptData(originalText, secretKey).then(encrypted => {
                 const tamperedEncrypted = `${encrypted.slice(0, -5)}AAAAA`;
                 return expect(
                     decryptData(tamperedEncrypted, secretKey),

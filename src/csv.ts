@@ -27,7 +27,7 @@ export const toCsv = <T extends object>(
     columns?: readonly (keyof T)[],
 ): string => {
     const keys = columns ?? (Object.keys(rows[0] ?? {}) as (keyof T)[]);
-    const headers = keys.map((key) => escapeField(String(key))).join(',');
-    const records = rows.map((row) => keys.map((key) => escapeField(row[key])).join(','));
+    const headers = keys.map(key => escapeField(String(key))).join(',');
+    const records = rows.map(row => keys.map(key => escapeField(row[key])).join(','));
     return [headers, ...records].join('\n');
 };

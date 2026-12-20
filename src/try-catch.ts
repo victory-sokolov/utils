@@ -284,13 +284,13 @@ export function tryCatch<T, E extends Error = ErrorWithStatus>(
         handleCaughtError(error, { ErrorClass, defaultStatus, options });
 
     if (fnOrPromise instanceof Promise) {
-        return fnOrPromise.then((data) => ({ data, error: null })).catch(onError);
+        return fnOrPromise.then(data => ({ data, error: null })).catch(onError);
     }
 
     try {
         const result = fnOrPromise();
         if (result instanceof Promise) {
-            return result.then((data) => ({ data, error: null })).catch(onError);
+            return result.then(data => ({ data, error: null })).catch(onError);
         }
         return { data: result, error: null };
     } catch (error) {

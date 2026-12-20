@@ -39,7 +39,7 @@ describe('uniqueBy', () => {
             { name: 'Riga', value: 3 },
         ]);
 
-        expect(uniqueBy(items, (item) => item.name.toLowerCase())).toStrictEqual([
+        expect(uniqueBy(items, item => item.name.toLowerCase())).toStrictEqual([
             { name: 'RIGA', value: 1 },
             { name: 'Tallinn', value: 2 },
         ]);

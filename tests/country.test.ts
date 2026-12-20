@@ -72,7 +72,7 @@ describe('getLocation', () => {
     it('should return coordinates when geolocation is supported and successful', async () => {
         (
             navigator.geolocation.getCurrentPosition as ReturnType<typeof vi.fn>
-        ).mockImplementationOnce((successCallback) => {
+        ).mockImplementationOnce(successCallback => {
             successCallback(createMockPosition());
         });
         getLocation();

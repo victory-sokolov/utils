@@ -43,7 +43,7 @@ describe('fetchJson and fetchText', () => {
         await expect(fetchText('https://example.com')).rejects.toThrow('HTTP 429: Busy');
         await expect(
             fetchJson('https://example.com', {
-                formatHttpError: (result) => 'Retry ' + result.status,
+                formatHttpError: result => 'Retry ' + result.status,
             }),
         ).rejects.toThrow('Retry 429');
     });
@@ -141,7 +141,7 @@ describe('parseRetryAfter', () => {
         'invalid',
         '3 seconds',
         'Fri, 03 Dec 2026 10:00:02 GMT',
-    ])('rejects invalid Retry-After value %s', (value) => {
+    ])('rejects invalid Retry-After value %s', value => {
         expect(parseRetryAfter(value, now)).toBeUndefined();
     });
 });

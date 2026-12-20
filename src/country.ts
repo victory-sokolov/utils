@@ -37,8 +37,8 @@ export const getLocation = (): Promise<{ latitude: number; longitude: number }> 
             return;
         }
         navigator.geolocation.getCurrentPosition(
-            (position) => resolve(showPosition(position)),
-            (error) => reject(error),
+            position => resolve(showPosition(position)),
+            error => reject(error),
         );
     });
 
@@ -49,7 +49,7 @@ export const getLocation = (): Promise<{ latitude: number; longitude: number }> 
  */
 export const getFlagEmoji = (countryCode: string): string => {
     const codePoints = [...countryCode.toUpperCase()].map(
-        (char) => 127_397 + (char.codePointAt(0) ?? 0),
+        char => 127_397 + (char.codePointAt(0) ?? 0),
     );
     return String.fromCodePoint(...codePoints);
 };

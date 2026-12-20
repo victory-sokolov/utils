@@ -91,7 +91,7 @@ export const startCamera = (
                 audio: false,
                 video: constraint,
             })
-            .then((stream) => {
+            .then(stream => {
                 video.srcObject = stream;
                 return waitForVideoMetadata(video);
             })

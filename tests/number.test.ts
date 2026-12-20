@@ -150,7 +150,7 @@ describe('random-based functions', () => {
                 it('should always return numbers with correct length', () => {
                     const lengths = [1, 2, 3, 4, 5];
 
-                    lengths.forEach((length) => {
+                    lengths.forEach(length => {
                         const result = generateNumberWithLength(length);
                         expect(result.toString()).toHaveLength(length);
                         expect(result).toBeGreaterThanOrEqual(10 ** (length - 1));

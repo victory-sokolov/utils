@@ -88,7 +88,7 @@ export const isPageReloaded = (): boolean => {
         const entries = perf.getEntriesByType(
             'navigation',
         ) as PerformanceNavigationTiming[];
-        return entries.some((entry) => entry.type === 'reload');
+        return entries.some(entry => entry.type === 'reload');
     }
 
     return false;

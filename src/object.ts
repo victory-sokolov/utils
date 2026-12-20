@@ -34,7 +34,7 @@ export function omit<T extends object, K extends PropertyKey>(
     };
 
     if (Array.isArray(objOrArray)) {
-        return objOrArray.map((item) => omitKeysFromObject(item));
+        return objOrArray.map(item => omitKeysFromObject(item));
     }
     return omitKeysFromObject(objOrArray);
 }
@@ -110,7 +110,7 @@ export function filterFalsyFromObject<T extends RecordObject | RecordObject[]>(
     };
 
     if (Array.isArray(objOrArray)) {
-        return objOrArray.map((item) => filterObject(item)) as T;
+        return objOrArray.map(item => filterObject(item)) as T;
     }
     return filterObject(objOrArray) as T;
 }
@@ -178,7 +178,7 @@ export const flip = (data: RecordObject): RecordObject =>
  * @returns Filtered object
  */
 export const uniqueObject = (data: RecordObject[], key: string): RecordObject[] => [
-    ...new Map(data.map((item) => [item[key], item])).values(),
+    ...new Map(data.map(item => [item[key], item])).values(),
 ];
 
 /**
@@ -208,7 +208,7 @@ export const objectEntries = <T extends object>(obj: T): [keyof T, T[keyof T]][]
  * @returns Unique array of objects
  */
 export const getUniqueByKey = <T>(arr: T[], key: keyof T): T[] => [
-    ...new Map(arr.map((item) => [item[key], item])).values(),
+    ...new Map(arr.map(item => [item[key], item])).values(),
 ];
 
 /**

@@ -296,7 +296,7 @@ describe('flip', () => {
 describe('omitBy', () => {
     it('should remove properties where predicate returns true', () => {
         const obj = { a: 1, b: null, c: undefined, d: '' };
-        expect(omitBy(obj, (v) => v === null || v === undefined)).toStrictEqual({
+        expect(omitBy(obj, v => v === null || v === undefined)).toStrictEqual({
             a: 1,
             d: '',
         });
@@ -309,7 +309,7 @@ describe('omitBy', () => {
 
     it('should return empty object when all properties match', () => {
         const obj = { a: null, b: undefined };
-        expect(omitBy(obj, (v) => v === null || v === undefined)).toStrictEqual({});
+        expect(omitBy(obj, v => v === null || v === undefined)).toStrictEqual({});
     });
 });
 

@@ -93,7 +93,7 @@ const deriveKey = (
                 'deriveKey',
             ]),
         )
-        .then((keyMaterial) =>
+        .then(keyMaterial =>
             webcrypto.subtle.deriveKey(
                 {
                     hash: 'SHA-256',
@@ -123,11 +123,11 @@ export const encryptData = (plainText: string, secretKey: string): Promise<strin
     const encoder = new TextEncoder();
     const salt = webcrypto.getRandomValues(new Uint8Array(SALT_LENGTH));
 
-    return deriveKey(secretKey, salt).then((key) => {
+    return deriveKey(secretKey, salt).then(key => {
         const iv = webcrypto.getRandomValues(new Uint8Array(IV_LENGTH));
         return webcrypto.subtle
             .encrypt({ iv, name: 'AES-GCM' }, key, encoder.encode(plainText))
-            .then((encrypted) => {
+            .then(encrypted => {
                 const combined = new Uint8Array(
                     SALT_LENGTH + IV_LENGTH + encrypted.byteLength,
                 );
@@ -158,9 +158,9 @@ export const decryptData = (
     const iv = new Uint8Array(encoded.subarray(SALT_LENGTH, SALT_LENGTH + IV_LENGTH));
     const encrypted = new Uint8Array(encoded.subarray(SALT_LENGTH + IV_LENGTH));
 
-    return deriveKey(secretKey, salt).then((key) =>
+    return deriveKey(secretKey, salt).then(key =>
         webcrypto.subtle
             .decrypt({ iv, name: 'AES-GCM' }, key, encrypted)
-            .then((decrypted) => new TextDecoder().decode(decrypted)),
+            .then(decrypted => new TextDecoder().decode(decrypted)),
     );
 };

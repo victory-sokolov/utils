@@ -53,7 +53,7 @@ export const uniqueBy = <T, K>(items: readonly T[], selectKey: (item: T) => K): 
  * @returns Array with removed items
  */
 export const removeItem = <T>(array: Collection<T>, values: T[]): Collection<T> =>
-    array.filter((item) => !values.includes(item));
+    array.filter(item => !values.includes(item));
 
 /**
  * Get random unique items from array
@@ -86,7 +86,7 @@ export const randomItem = <T>(arr: T[], count: number): T[] => {
  */
 export const shuffleArray = <T>(arr: Collection<T>): Collection<T> =>
     arr
-        .map((value) => ({ sort: Math.random(), value }))
+        .map(value => ({ sort: Math.random(), value }))
         .toSorted((first, second) => first.sort - second.sort)
         .map(({ value }) => value);
 
@@ -336,7 +336,7 @@ export const median = (arr: number[]): number => {
  */
 export const intersection = <T>(arr1: T[], arr2: T[]): T[] => {
     const set = new Set(arr1);
-    return [...new Set(arr2)].filter((item) => set.has(item));
+    return [...new Set(arr2)].filter(item => set.has(item));
 };
 
 /**
@@ -424,11 +424,11 @@ export const zip = <T extends readonly unknown[]>(
         return [];
     }
 
-    const minLength = Math.min(...arrays.map((arr) => arr.length));
+    const minLength = Math.min(...arrays.map(arr => arr.length));
     const result: T[] = [];
 
     for (let index = 0; index < minLength; index += 1) {
-        const tuple = arrays.map((arr) => arr[index]) as unknown as T;
+        const tuple = arrays.map(arr => arr[index]) as unknown as T;
         result.push(tuple);
     }
 

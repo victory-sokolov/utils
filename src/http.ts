@@ -48,14 +48,14 @@ export const fetchJson = <T>(
     url: string,
     options: FetchOptions = {},
 ): Promise<FetchResult<T>> =>
-    fetchBody(url, options, async (response) => {
+    fetchBody(url, options, async response => {
         const data = (await response.json()) as T;
         return { data, response };
     });
 
 /** Fetch a successful text response with a timeout covering headers and body. */
 export const fetchText = (url: string, options: FetchOptions = {}): Promise<string> =>
-    fetchBody(url, options, (response) => response.text());
+    fetchBody(url, options, response => response.text());
 
 /** Calculate capped exponential retry delay, starting with attempt zero. */
 export const calculateExponentialBackoff = (

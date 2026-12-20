@@ -113,7 +113,7 @@ export const normalizeUrl = (value: string): string => {
 export const joinUrl = (base: string, ...segments: string[]): string => {
     const url = new URL(normalizeUrl(base));
     const suffix = segments
-        .map((segment) => segment.replaceAll(/^\/+|\/+$/g, ''))
+        .map(segment => segment.replaceAll(/^\/+|\/+$/g, ''))
         .filter(Boolean);
     if (suffix.length > 0) {
         url.pathname = [url.pathname.replace(/\/+$/, ''), ...suffix].join('/');
