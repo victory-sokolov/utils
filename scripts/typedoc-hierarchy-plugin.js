@@ -10,6 +10,8 @@ import fsExtra from 'fs-extra';
 import path from 'node:path';
 import process from 'node:process';
 
+const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
+
 const require = createRequire(import.meta.url);
 const { copySync } = fsExtra;
 
@@ -180,7 +182,7 @@ const createExpandIcon = () =>
             fill: 'currentColor',
             viewBox: '0 0 490.72 490.72',
             x: '0px',
-            xmlns: 'http://www.w3.org/2000/svg',
+            xmlns: SVG_NAMESPACE,
             y: '0px',
         },
         JSX.createElement('path', {
@@ -194,7 +196,7 @@ const createExpandIcon = () =>
 const createCollapseIcon = () =>
     JSX.createElement(
         'svg',
-        { fill: 'currentColor', viewBox: '0 0 16 16', xmlns: 'http://www.w3.org/2000/svg' },
+        { fill: 'currentColor', viewBox: '0 0 16 16', xmlns: SVG_NAMESPACE },
         JSX.createElement('path', {
             d: 'M1 8a.5.5 0 0 1 .5-.5h13a.5.5 0 0 1 0 1h-13A.5.5 0 0 1 1 8zm7-8a.5.5 0 0 1 .5.5v3.793l1.146-1.147a.5.5 0 0 1 .708.708l-2 2a.5.5 0 0 1-.708 0l-2-2a.5.5 0 1 1 .708-.708L7.5 4.293V.5A.5.5 0 0 1 8 0zm-.5 11.707-1.146 1.147a.5.5 0 0 1-.708-.708l2-2a.5.5 0 0 1 .708 0l2 2a.5.5 0 0 1-.708.708L8.5 11.707V15.5a.5.5 0 0 1-1 0v-3.793z',
             'fill-rule': 'evenodd',
@@ -204,7 +206,7 @@ const createCollapseIcon = () =>
 const createTargetIcon = () =>
     JSX.createElement(
         'svg',
-        { fill: 'currentColor', viewBox: '0 0 24 24', xmlns: 'http://www.w3.org/2000/svg' },
+        { fill: 'currentColor', viewBox: '0 0 24 24', xmlns: SVG_NAMESPACE },
         JSX.createElement('circle', { cx: '12', cy: '12', r: '3' }),
         JSX.createElement('path', {
             d: 'M13 4.069V2h-2v2.069A8.008 8.008 0 0 0 4.069 11H2v2h2.069A8.007 8.007 0 0 0 11 19.931V22h2v-2.069A8.007 8.007 0 0 0 19.931 13H22v-2h-2.069A8.008 8.008 0 0 0 13 4.069zM12 18c-3.309 0-6-2.691-6-6s2.691-6 6-6 6 2.691 6 6-2.691 6-6 6z',

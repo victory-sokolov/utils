@@ -46,6 +46,31 @@ export const bytesToSize = (bytes: number): string => {
     return short.toString() + unit;
 };
 
+const createPendingInvocation = <Args extends unknown[]>(
+    fn: (...args: Args) => void
+): {
+    hasPending: () => boolean;
+    run: () => void;
+    setPendingArgs: (args: Args) => void;
+} => {
+    let lastArgs: Args = [] as unknown as Args;
+    let hasLastArgs = false;
+
+    return {
+        hasPending: (): boolean => hasLastArgs,
+        run: (): void => {
+            if (hasLastArgs) {
+                fn(...lastArgs);
+                hasLastArgs = false;
+            }
+        },
+        setPendingArgs: (args: Args): void => {
+            lastArgs = args;
+            hasLastArgs = true;
+        }
+    };
+};
+
 /**
  * Debouncing used to improve the performance of frequently executed actions,
  * by delaying them, grouping them, and only executing the last call.
@@ -58,30 +83,21 @@ export const debounce = <T extends unknown[]>(
     delay: number
 ): ((...args: T) => void) & { flush: () => void } => {
     let timeoutID: ReturnType<typeof setTimeout> | null = null;
-    let lastArgs: T = [] as unknown as T;
-    let hasLastArgs = false;
-
-    const run = (): void => {
-        if (hasLastArgs) {
-            fn(...lastArgs);
-            hasLastArgs = false;
-        }
-    };
+    const pending = createPendingInvocation(fn);
 
     const debounced = (...args: T): void => {
         if (timeoutID !== null) {
             clearTimeout(timeoutID);
         }
-        lastArgs = args;
-        hasLastArgs = true;
-        timeoutID = setTimeout(run, delay);
+        pending.setPendingArgs(args);
+        timeoutID = setTimeout(pending.run, delay);
     };
 
     debounced.flush = (): void => {
         if (timeoutID !== null) {
             clearTimeout(timeoutID);
         }
-        run();
+        pending.run();
     };
 
     return debounced;
@@ -97,27 +113,18 @@ export const throttle = <Args extends unknown[]>(
     fn: (...args: Args) => void,
     cooldown: number
 ): ((...args: Args) => void) => {
-    let lastArgs: Args = [] as unknown as Args;
-    let hasLastArgs = false;
-
-    const run = (): void => {
-        if (hasLastArgs) {
-            fn(...lastArgs);
-            hasLastArgs = false;
-        }
-    };
+    const pending = createPendingInvocation(fn);
 
     const throttled = (...args: Args): void => {
-        const isOnCooldown = hasLastArgs;
+        const isOnCooldown = pending.hasPending();
 
-        lastArgs = args;
-        hasLastArgs = true;
+        pending.setPendingArgs(args);
 
         if (isOnCooldown) {
             return;
         }
 
-        setTimeout(run, cooldown);
+        setTimeout(pending.run, cooldown);
     };
 
     return throttled;

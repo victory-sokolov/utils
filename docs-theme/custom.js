@@ -4,6 +4,7 @@
     const CANONICAL_DOCS_BASE_URL = 'https://victory-sokolov.github.io/utils/';
     const MENU_ID = 'ai-toolbar-menu-panel';
     const STATUS_TIMEOUT_MS = 1600;
+    const ARIA_EXPANDED = 'aria-expanded';
 
     const getPathAfterDocs = (pathname, prefix) => pathname.slice(pathname.lastIndexOf(prefix) + prefix.length);
 
@@ -120,7 +121,7 @@
         const trigger = document.createElement('button');
         trigger.className = 'ai-toolbar-menu__trigger';
         trigger.type = 'button';
-        trigger.setAttribute('aria-expanded', 'false');
+        trigger.setAttribute(ARIA_EXPANDED, 'false');
         trigger.setAttribute('aria-controls', MENU_ID);
 
         const triggerGlyph = createIconElement('ai-toolbar-menu__trigger-glyph', true, '\u29E9');
@@ -239,12 +240,12 @@
 
         const closeMenu = () => {
             panel.hidden = true;
-            trigger.setAttribute('aria-expanded', 'false');
+            trigger.setAttribute(ARIA_EXPANDED, 'false');
         };
 
         const openMenu = () => {
             panel.hidden = false;
-            trigger.setAttribute('aria-expanded', 'true');
+            trigger.setAttribute(ARIA_EXPANDED, 'true');
         };
 
         trigger.addEventListener('click', () => {
