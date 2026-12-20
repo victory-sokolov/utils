@@ -1,0 +1,12 @@
+name: Cleanup branch on PR close
+
+on:
+  pull_request:
+    types: [closed]
+
+jobs:
+  delete-branch:
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: victory-sokolov/github-actions/.github/workflows/delete-branch.yml@main
