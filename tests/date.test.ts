@@ -25,7 +25,7 @@ import {
     timestampIso,
     timestampToDate,
     toLongDate,
-    toUtc,
+    toUtc
 } from '../src/date';
 
 describe('test date utils', () => {
@@ -43,7 +43,7 @@ describe('test date utils', () => {
                 'September',
                 'October',
                 'November',
-                'December',
+                'December'
             ]);
         });
     });
@@ -58,7 +58,7 @@ describe('test date utils', () => {
     describe('getWeekLastDay', () => {
         it('last day of week', () => {
             expect(getWeekLastDay(new Date(2022, 11, 30)).getTime()).toBe(
-                new Date(2022, 11, 31).getTime(),
+                new Date(2022, 11, 31).getTime()
             );
         });
     });
@@ -66,13 +66,13 @@ describe('test date utils', () => {
     describe('getWeekFirstDay', () => {
         it('first day of week', () => {
             expect(getWeekFirstDay(new Date(2022, 11, 30)).getTime()).toBe(
-                new Date(2022, 11, 26).getTime(),
+                new Date(2022, 11, 26).getTime()
             );
         });
 
         it('returns the preceding Monday for Sunday dates', () => {
             expect(getWeekFirstDay(new Date(2022, 11, 25)).getTime()).toBe(
-                new Date(2022, 11, 19).getTime(),
+                new Date(2022, 11, 19).getTime()
             );
         });
     });
@@ -80,7 +80,7 @@ describe('test date utils', () => {
     describe('getMonthLastDay', () => {
         it('last day of month', () => {
             expect(getMonthLastDay(new Date(2022, 11, 30)).getTime()).toBe(
-                new Date(2022, 11, 31).getTime(),
+                new Date(2022, 11, 31).getTime()
             );
         });
     });
@@ -88,7 +88,7 @@ describe('test date utils', () => {
     describe('getMonthFirstDay', () => {
         it('first day of month', () => {
             expect(getMonthFirstDay(new Date(2022, 11, 30)).getTime()).toBe(
-                new Date(2022, 11, 1).getTime(),
+                new Date(2022, 11, 1).getTime()
             );
         });
     });
@@ -290,7 +290,7 @@ describe('test date utils', () => {
         it('should return the correct timezone for a given language', () => {
             const spy = vi.spyOn(Intl, 'DateTimeFormat').mockImplementation(function () {
                 return {
-                    resolvedOptions: () => ({ timeZone: 'America/New_York' }),
+                    resolvedOptions: () => ({ timeZone: 'America/New_York' })
                 };
             } as any);
 
@@ -335,7 +335,7 @@ describe('test date utils', () => {
                 new Date('2023-08-01'),
                 new Date('2023-08-02'),
                 new Date('2023-08-03'),
-                new Date('2023-08-04'),
+                new Date('2023-08-04')
             ];
 
             for (const expectedDate of expectedDates) {
@@ -451,7 +451,10 @@ describe('formatDuration', () => {
 describe('formatLocalizedDate', () => {
     it('formats a date using explicit Intl options', () => {
         expect(
-            formatLocalizedDate('2026-01-01T00:00:00Z', { year: 'numeric', timeZone: 'UTC' }),
+            formatLocalizedDate('2026-01-01T00:00:00Z', {
+                year: 'numeric',
+                timeZone: 'UTC'
+            })
         ).toBe('2026');
     });
 });

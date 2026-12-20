@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
 import {
     camelCase,
     capitalize,
@@ -14,7 +15,7 @@ import {
     removeZeroWidthSpace,
     slugify,
     startsWithAny,
-    truncate,
+    truncate
 } from '../src/string';
 
 describe('string-utils', () => {
@@ -208,7 +209,7 @@ describe('string-utils', () => {
             it('should generate a string of specified length', () => {
                 const lengths = [1, 10, 50, 100];
 
-                lengths.forEach(len => {
+                lengths.forEach((len) => {
                     const result = randomStr(len);
                     expect(result).toHaveLength(len);
                 });

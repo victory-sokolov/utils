@@ -5,7 +5,7 @@ const htmlEscapes = {
     '&': '&amp;',
     "'": '&#39;',
     '<': '&lt;',
-    '>': '&gt;',
+    '>': '&gt;'
 };
 const htmlUnescapes = flip(htmlEscapes) as Record<string, string>;
 
@@ -21,7 +21,8 @@ const reHasEscapedHtml = new RegExp(reEscapedHtml.source);
  * @param text Text with HTML tags
  * @returns Text with HTML tags removed
  */
-export const removeHtmlTags = (text: string): string => text.replaceAll(/<(?:.|\\n)*?>/g, '');
+export const removeHtmlTags = (text: string): string =>
+    text.replaceAll(/<(?:.|\\n)*?>/g, '');
 
 /**
  * Remove inline css styles
@@ -38,7 +39,10 @@ export const removeInlineStyles = (text: string): string =>
  */
 export const escape = (str: string): string => {
     if (str && reHasUnescapedHtml.test(str)) {
-        return str.replaceAll(reUnescapedHtml, chr => htmlEscapes[chr as keyof typeof htmlEscapes]);
+        return str.replaceAll(
+            reUnescapedHtml,
+            (chr) => htmlEscapes[chr as keyof typeof htmlEscapes]
+        );
     }
     return str || '';
 };
@@ -50,7 +54,7 @@ export const escape = (str: string): string => {
  */
 export const unescape = (str: string): string => {
     if (str && reHasEscapedHtml.test(str)) {
-        return str.replaceAll(reEscapedHtml, entity => {
+        return str.replaceAll(reEscapedHtml, (entity) => {
             if (entity.startsWith('&#x')) {
                 return String.fromCodePoint(Number.parseInt(entity.slice(3, -1), 16));
             } else if (entity.startsWith('&#')) {

@@ -1,6 +1,7 @@
 /** @vitest-environment jsdom */
 
 import { describe, expect, it } from 'vitest';
+
 import {
     hasProperty,
     isBlank,
@@ -21,7 +22,7 @@ import {
     isTruthyAndNotEmpty,
     isUndefined,
     isWindow,
-    toRawType,
+    toRawType
 } from '../src/is';
 
 describe('test is utils', () => {
@@ -99,7 +100,7 @@ describe('test is utils', () => {
         [1, false, 'number'],
         ['string', false, 'string'],
         [() => {}, false, 'function'],
-        [new (class CustomClass {})(), false, 'class instance'],
+        [new (class CustomClass {})(), false, 'class instance']
     ])('should return $1 for $2', (value, expected) => {
         expect(isPlainObject(value)).toBe(expected);
     });

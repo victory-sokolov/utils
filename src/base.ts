@@ -6,7 +6,7 @@ const SIZE_UNITS = ['KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'];
  * @returns Promise
  */
 export const wait = (ms: number): Promise<void> =>
-    new Promise(resolve => {
+    new Promise((resolve) => {
         setTimeout(resolve, ms);
     });
 
@@ -55,7 +55,7 @@ export const bytesToSize = (bytes: number): string => {
  */
 export const debounce = <T extends unknown[]>(
     fn: (...args: T) => void,
-    delay: number,
+    delay: number
 ): ((...args: T) => void) & { flush: () => void } => {
     let timeoutID: ReturnType<typeof setTimeout> | null = null;
     let lastArgs: T = [] as unknown as T;
@@ -95,7 +95,7 @@ export const debounce = <T extends unknown[]>(
  */
 export const throttle = <Args extends unknown[]>(
     fn: (...args: Args) => void,
-    cooldown: number,
+    cooldown: number
 ): ((...args: Args) => void) => {
     let lastArgs: Args = [] as unknown as Args;
     let hasLastArgs = false;

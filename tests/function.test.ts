@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+
 import { AnyFunc, batchInvoke, isAsync, pipe, tap } from '../src/function';
 
 describe('batchInvoke', () => {
@@ -33,7 +34,12 @@ describe('pipe', () => {
         const multiplyByThree = (num: number) => num * 3;
         const subtractFive = (num: number) => num - 5;
         expect(
-            pipe(10, addTwo as AnyFunc, multiplyByThree as AnyFunc, subtractFive as AnyFunc),
+            pipe(
+                10,
+                addTwo as AnyFunc,
+                multiplyByThree as AnyFunc,
+                subtractFive as AnyFunc
+            )
         ).toBe(31);
     });
 });

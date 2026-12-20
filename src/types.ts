@@ -25,10 +25,10 @@ export type ElementOf<T> = T extends (infer E)[] ? E : never;
 /**
  * A record object with flexible key and value types
  */
-export type RecordObject<Keys extends string | number | symbol = string, Value = unknown> = Record<
-    Keys,
-    Value
->;
+export type RecordObject<
+    Keys extends string | number | symbol = string,
+    Value = unknown
+> = Record<Keys, Value>;
 
 /**
  * Collection type alias for arrays

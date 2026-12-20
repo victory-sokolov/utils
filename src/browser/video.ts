@@ -21,16 +21,19 @@ const waitForVideoMetadata = (video: HTMLVideoElement): Promise<void> =>
         };
         video.addEventListener('loadedmetadata', onLoaded, {
             once: true,
-            signal: controller.signal,
+            signal: controller.signal
         });
-        video.addEventListener('error', onError, { once: true, signal: controller.signal });
+        video.addEventListener('error', onError, {
+            once: true,
+            signal: controller.signal
+        });
     });
 
-interface VideoConstraint {
+type VideoConstraint = {
     facingMode?: CameraEnvironment;
     height: { exact?: number; ideal?: number };
     width: { exact?: number; ideal?: number };
-}
+};
 
 /**
  * Detect which camera environment is used
@@ -50,12 +53,12 @@ export const cameraEnvironment = (): CameraEnvironment => {
 export const getVideoConstraint = (): VideoConstraint => {
     const resolutions = {
         qvga: { height: { exact: 240 }, width: { exact: 320 } },
-        vga: { height: { exact: 480 }, width: { exact: 640 } },
+        vga: { height: { exact: 480 }, width: { exact: 640 } }
     } as const;
     let videoConstraint: VideoConstraint = {
         facingMode: cameraEnvironment(),
         height: { ideal: window.screen.height },
-        width: { ideal: window.screen.width },
+        width: { ideal: window.screen.width }
     };
 
     if (!isMobileDevice()) {
@@ -73,7 +76,10 @@ export const getVideoConstraint = (): VideoConstraint => {
  * @param isStreaming Is camera streaming
  * @param video HTMLVideoElement
  */
-export const startCamera = (isStreaming: boolean, video: HTMLVideoElement): Promise<void> => {
+export const startCamera = (
+    isStreaming: boolean,
+    video: HTMLVideoElement
+): Promise<void> => {
     const constraint = getVideoConstraint();
     if (isStreaming) {
         return Promise.resolve();
@@ -83,15 +89,19 @@ export const startCamera = (isStreaming: boolean, video: HTMLVideoElement): Prom
         return navigator.mediaDevices
             .getUserMedia({
                 audio: false,
-                video: constraint,
+                video: constraint
             })
-            .then(stream => {
+            .then((stream) => {
                 video.srcObject = stream;
                 return waitForVideoMetadata(video);
             })
             .catch((error: unknown) => {
                 const stream = video.srcObject;
-                if (stream && 'getTracks' in stream && typeof stream.getTracks === 'function') {
+                if (
+                    stream &&
+                    'getTracks' in stream &&
+                    typeof stream.getTracks === 'function'
+                ) {
                     for (const track of stream.getTracks()) track.stop();
                     video.srcObject = null;
                 }

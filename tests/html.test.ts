@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { escape, removeHtmlTags, removeInlineStyles, unescape } from '../src/html';
 
 describe('removeHtmlTags', () => {
@@ -15,7 +16,8 @@ describe('removeHtmlTags', () => {
 
 describe('removeInlineStyles', () => {
     it('should remove inline style attributes', () => {
-        const html = '<p style="color: red;">Hello</p><div style="font-size: 16px;">World</div>';
+        const html =
+            '<p style="color: red;">Hello</p><div style="font-size: 16px;">World</div>';
         const expected = '<p>Hello</p><div>World</div>';
         expect(removeInlineStyles(html)).toBe(expected);
     });
@@ -63,7 +65,7 @@ describe('escape HTML entities', () => {
     it('should escape all relevant HTML characters', () => {
         expect(escape('<>"\'')).toBe('&lt;&gt;&quot;&#39;');
         expect(escape('String with <tag>, "quote", & ampersand, \'apostrophe\'')).toBe(
-            'String with &lt;tag&gt;, &quot;quote&quot;, &amp; ampersand, &#39;apostrophe&#39;',
+            'String with &lt;tag&gt;, &quot;quote&quot;, &amp; ampersand, &#39;apostrophe&#39;'
         );
     });
 });
@@ -90,8 +92,8 @@ describe('unescape HTML entities', () => {
         expect(unescape('&lt;&gt;&quot;&#39;&amp;')).toBe('<>"\'&');
         expect(
             unescape(
-                'String with &lt;tag&gt;, &quot;quote&quot;, &amp;ampersand, &#39;apostrophe&#39;',
-            ),
+                'String with &lt;tag&gt;, &quot;quote&quot;, &amp;ampersand, &#39;apostrophe&#39;'
+            )
         ).toBe('String with <tag>, "quote", &ampersand, \'apostrophe\'');
     });
 

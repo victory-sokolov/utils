@@ -11,7 +11,9 @@ export const nanoid = (size = 21): string => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const cryptoObj = (globalThis as any).crypto?.webcrypto || (globalThis as any).crypto;
     if (!cryptoObj || typeof cryptoObj.getRandomValues !== 'function') {
-        throw new Error('Web Crypto `getRandomValues` is not available in this environment');
+        throw new Error(
+            'Web Crypto `getRandomValues` is not available in this environment'
+        );
     }
 
     const bytes = new Uint8Array(size);

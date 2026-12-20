@@ -21,7 +21,8 @@ export const isUndefined = (val: unknown): val is undefined =>
  * @param val - The value to check
  * @returns True if the value is not undefined
  */
-export const isDef = <T = unknown>(val: T): val is Exclude<T, undefined> => !isUndefined(val);
+export const isDef = <T = unknown>(val: T): val is Exclude<T, undefined> =>
+    !isUndefined(val);
 
 /**
  * Check if a value is a boolean
@@ -74,7 +75,8 @@ export const isNull = (val: unknown): val is null => toString(val) === '[object 
  * @param val - The value to check
  * @returns True if the value is a RegExp
  */
-export const isRegExp = (val: unknown): val is RegExp => toString(val) === '[object RegExp]';
+export const isRegExp = (val: unknown): val is RegExp =>
+    toString(val) === '[object RegExp]';
 
 /**
  * Check if a value is a Date
@@ -96,7 +98,8 @@ export const isJsObject = (val: unknown): boolean =>
  * @param element - The element to check
  * @returns True if the value is an HTML element
  */
-export const isHtmlElement = (element: unknown): element is Element => element instanceof Element;
+export const isHtmlElement = (element: unknown): element is Element =>
+    element instanceof Element;
 
 /**
  * Check if an object has a specific property

@@ -112,7 +112,9 @@ export const normalizeUrl = (value: string): string => {
 /** Join path segments onto an HTTP(S) base, preserving its query and fragment. */
 export const joinUrl = (base: string, ...segments: string[]): string => {
     const url = new URL(normalizeUrl(base));
-    const suffix = segments.map(segment => segment.replaceAll(/^\/+|\/+$/g, '')).filter(Boolean);
+    const suffix = segments
+        .map((segment) => segment.replaceAll(/^\/+|\/+$/g, ''))
+        .filter(Boolean);
     if (suffix.length > 0) {
         url.pathname = [url.pathname.replace(/\/+$/, ''), ...suffix].join('/');
     }
@@ -122,7 +124,15 @@ export const joinUrl = (base: string, ...segments: string[]): string => {
 /** Remove common marketing parameters without removing unrelated query values. */
 export const removeTrackingParams = (value: string): string => {
     const url = new URL(normalizeUrl(value));
-    const tracking = new Set(['gclid', 'fbclid', 'msclkid', 'dclid', 'ttclid', 'mc_cid', 'mc_eid']);
+    const tracking = new Set([
+        'gclid',
+        'fbclid',
+        'msclkid',
+        'dclid',
+        'ttclid',
+        'mc_cid',
+        'mc_eid'
+    ]);
     // Snapshot keys before deleting parameters to avoid skipping adjacent entries.
     const keys = new Set(url.searchParams.keys());
     for (const key of keys) {

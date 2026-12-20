@@ -1,11 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
 import {
     dataToFile,
     detectDeviceType,
     downloadAsJson,
     getOs,
     isMobileDevice,
-    isPageReloaded,
+    isPageReloaded
 } from '../../src/browser/browser';
 
 describe('browser utilities', () => {
@@ -25,11 +26,11 @@ describe('browser utilities', () => {
             setAttribute: vi.fn((attr, value) => {
                 if (attr === 'href') mockAnchor.href = value;
                 if (attr === 'download') mockAnchor.download = value;
-            }),
+            })
         };
 
         originalCreateElement = document.createElement.bind(document);
-        document.createElement = vi.fn(tagName => {
+        document.createElement = vi.fn((tagName) => {
             if (tagName === 'a') {
                 return mockAnchor as any;
             }
@@ -44,8 +45,12 @@ describe('browser utilities', () => {
             .mockImplementation((child: Node) => child);
         vi.spyOn(document.body, 'append').mockImplementation(() => {});
         clickSpy = vi.spyOn(mockAnchor, 'click');
-        createObjectURLSpy = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:mockurl');
-        revokeObjectURLSpy = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+        createObjectURLSpy = vi
+            .spyOn(URL, 'createObjectURL')
+            .mockReturnValue('blob:mockurl');
+        revokeObjectURLSpy = vi
+            .spyOn(URL, 'revokeObjectURL')
+            .mockImplementation(() => {});
     });
 
     afterEach(() => {
@@ -69,8 +74,9 @@ describe('browser utilities', () => {
             expect(createObjectURLSpy).toHaveBeenCalledWith(expect.any(Blob));
             expect(clickSpy).toHaveBeenCalledWith();
             expect(revokeObjectURLSpy).toHaveBeenCalledWith('blob:mockurl');
-            const mockAnchorAfterCall = (document.createElement as ReturnType<typeof vi.fn>).mock
-                .results[0]!.value;
+            const mockAnchorAfterCall = (
+                document.createElement as ReturnType<typeof vi.fn>
+            ).mock.results[0]!.value;
             expect(mockAnchorAfterCall.download).toBe(fileName);
         });
     });
@@ -85,14 +91,14 @@ describe('browser utilities', () => {
         afterEach(() => {
             Object.defineProperty(navigator, 'userAgent', {
                 configurable: true,
-                value: originalUserAgent,
+                value: originalUserAgent
             });
         });
 
         it('should detect Mobile for a mobile user agent string', () => {
             Object.defineProperty(navigator, 'userAgent', {
                 configurable: true,
-                value: 'Mozilla/5.0 (iPhone; CPU iPhone OS 13_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.1.1 Mobile/15E148 Safari/604.1',
+                value: 'Mozilla/5.0 (iPhone; CPU iPhone OS 13_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.1.1 Mobile/15E148 Safari/604.1'
             });
             expect(detectDeviceType()).toBe('Mobile');
             expect(isMobileDevice()).toBe(true);
@@ -101,7 +107,7 @@ describe('browser utilities', () => {
         it('should detect Desktop for a desktop user agent string', () => {
             Object.defineProperty(navigator, 'userAgent', {
                 configurable: true,
-                value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+                value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
             });
             expect(detectDeviceType()).toBe('Desktop');
             expect(isMobileDevice()).toBe(false);
@@ -118,7 +124,7 @@ describe('browser utilities', () => {
             Object.defineProperty(navigator, 'userAgentData', {
                 configurable: true,
                 value: { platform: '' },
-                writable: true,
+                writable: true
             });
 
             userAgentDataGetter = vi.spyOn(navigator, 'userAgentData', 'get');
@@ -128,7 +134,7 @@ describe('browser utilities', () => {
         afterEach(() => {
             Object.defineProperty(navigator, 'userAgentData', {
                 configurable: true,
-                value: originalUserAgentData,
+                value: originalUserAgentData
             });
             vi.restoreAllMocks();
         });
@@ -157,17 +163,20 @@ describe('browser utilities', () => {
             const testObject = { key: 'value', num: 123 };
             const fileName = 'config';
             const expectedDataStr = `data:text/json;charset=utf-8,${encodeURIComponent(
-                JSON.stringify(testObject),
+                JSON.stringify(testObject)
             )}`;
 
             downloadAsJson(testObject, fileName);
 
-            const mockAnchor = (document.createElement as ReturnType<typeof vi.fn>).mock.results[0]!
-                .value;
+            const mockAnchor = (document.createElement as ReturnType<typeof vi.fn>).mock
+                .results[0]!.value;
 
             expect(document.createElement).toHaveBeenCalledWith('a');
             expect(mockAnchor.setAttribute).toHaveBeenCalledWith('href', expectedDataStr);
-            expect(mockAnchor.setAttribute).toHaveBeenCalledWith('download', `${fileName}.json`);
+            expect(mockAnchor.setAttribute).toHaveBeenCalledWith(
+                'download',
+                `${fileName}.json`
+            );
             expect(document.body.append).toHaveBeenCalledWith(mockAnchor);
             expect(mockAnchor.click).toHaveBeenCalledWith();
             expect(mockAnchor.remove).toHaveBeenCalledWith();
@@ -181,65 +190,71 @@ describe('browser utilities', () => {
             originalPerformance = window.performance;
 
             const mockPerformance = {
-                getEntriesByType: vi.fn(),
+                getEntriesByType: vi.fn()
             };
 
             Object.defineProperty(window, 'performance', {
                 configurable: true,
-                value: mockPerformance,
+                value: mockPerformance
             });
         });
 
         afterEach(() => {
             Object.defineProperty(window, 'performance', {
                 configurable: true,
-                value: originalPerformance,
+                value: originalPerformance
             });
             vi.restoreAllMocks();
         });
 
         it('should return true if entryType is "reload"', () => {
-            (window.performance.getEntriesByType as ReturnType<typeof vi.fn>).mockReturnValue([
+            (
+                window.performance.getEntriesByType as ReturnType<typeof vi.fn>
+            ).mockReturnValue([
                 {
                     entryType: 'navigation',
                     name: 'http://localhost/',
-                    type: 'reload',
-                },
+                    type: 'reload'
+                }
             ]);
             expect(isPageReloaded()).toBe(true);
         });
 
         it('should return false if entryType is not "reload"', () => {
-            (window.performance.getEntriesByType as ReturnType<typeof vi.fn>).mockReturnValue([
+            (
+                window.performance.getEntriesByType as ReturnType<typeof vi.fn>
+            ).mockReturnValue([
                 {
                     entryType: 'navigation',
                     name: 'http://localhost/',
-                    type: 'navigate',
-                },
+                    type: 'navigate'
+                }
             ]);
             expect(isPageReloaded()).toBe(false);
         });
 
         it('should return false if no navigation entries are found', () => {
-            (window.performance.getEntriesByType as ReturnType<typeof vi.fn>).mockReturnValue([]);
+            (
+                window.performance.getEntriesByType as ReturnType<typeof vi.fn>
+            ).mockReturnValue([]);
             expect(isPageReloaded()).toBe(false);
         });
 
         it('should return false if performance is not available', () => {
             Object.defineProperty(window, 'performance', {
                 configurable: true,
-                value: undefined,
+                value: undefined
             });
             expect(isPageReloaded()).toBe(false);
         });
 
         it('should return false if getEntriesByType is not a function', () => {
             const mockPerformance = {
-                getEntriesByType: null,
+                getEntriesByType: null
             };
             Object.defineProperty(window, 'performance', {
                 configurable: true,
-                value: mockPerformance,
+                value: mockPerformance
             });
             expect(isPageReloaded()).toBe(false);
         });

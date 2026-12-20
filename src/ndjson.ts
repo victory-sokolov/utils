@@ -1,17 +1,17 @@
-export interface NdjsonLine {
+export type NdjsonLine = {
     value: unknown;
     lineNumber: number;
-}
+};
 
-export interface NdjsonOptions {
+export type NdjsonOptions = {
     onInvalid?: 'throw' | 'skip';
-}
+};
 
 /** Parse one nonblank line, reporting the original line number on error. */
 export const parseNdjsonLine = (
     rawLine: string,
     lineNumber: number,
-    { onInvalid = 'throw' }: NdjsonOptions = {},
+    { onInvalid = 'throw' }: NdjsonOptions = {}
 ): NdjsonLine | undefined => {
     const line = rawLine.trim();
     if (!line) return;
@@ -27,7 +27,7 @@ export const parseNdjsonLine = (
 /** Parse newline-delimited JSON, retaining original line numbers. */
 export const parseNdjson = function* (
     text: string,
-    options: NdjsonOptions = {},
+    options: NdjsonOptions = {}
 ): Generator<NdjsonLine, void> {
     for (const [index, rawLine] of text.split('\n').entries()) {
         const row = parseNdjsonLine(rawLine, index + 1, options);

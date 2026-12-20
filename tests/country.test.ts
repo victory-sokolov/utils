@@ -1,5 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { getCountryFromISO, getFlagEmoji, getLocation, showPosition } from '../src/country';
+
+import {
+    getCountryFromISO,
+    getFlagEmoji,
+    getLocation,
+    showPosition
+} from '../src/country';
 
 const createMockPosition = (): GeolocationPosition => ({
     coords: {
@@ -10,10 +16,10 @@ const createMockPosition = (): GeolocationPosition => ({
         latitude: 34.0522,
         longitude: -118.2437,
         speed: null,
-        toJSON: () => ({}),
+        toJSON: () => ({})
     },
     timestamp: Date.now(),
-    toJSON: () => ({}),
+    toJSON: () => ({})
 });
 
 describe('getCountryFromISO', () => {
@@ -48,9 +54,9 @@ describe('getLocation', () => {
             value: {
                 getCurrentPosition: vi.fn(),
                 watchPosition: vi.fn(),
-                clearWatch: vi.fn(),
+                clearWatch: vi.fn()
             },
-            writable: true,
+            writable: true
         });
     });
 
@@ -58,7 +64,7 @@ describe('getLocation', () => {
         Object.defineProperty(navigator, 'geolocation', {
             configurable: true,
             value: originalNavigatorGeolocation,
-            writable: true,
+            writable: true
         });
         vi.restoreAllMocks();
     });
@@ -66,7 +72,7 @@ describe('getLocation', () => {
     it('should return coordinates when geolocation is supported and successful', async () => {
         (
             navigator.geolocation.getCurrentPosition as ReturnType<typeof vi.fn>
-        ).mockImplementationOnce(successCallback => {
+        ).mockImplementationOnce((successCallback) => {
             successCallback(createMockPosition());
         });
         getLocation();
@@ -78,11 +84,11 @@ describe('getLocation', () => {
         Object.defineProperty(navigator, 'geolocation', {
             configurable: true,
             value: undefined,
-            writable: true,
+            writable: true
         });
 
         await expect(getLocation()).rejects.toThrow(
-            'Geolocation is not supported by this browser.',
+            'Geolocation is not supported by this browser.'
         );
     });
 });

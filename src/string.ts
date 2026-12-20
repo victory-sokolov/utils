@@ -10,11 +10,11 @@ export const camelCase = (str: string): string =>
         // Remove all non-alphanumeric characters and spaces
         .replaceAll(/[^a-z0-9]/g, ' ')
         // Capitalize the first letter of each word (after spaces)
-        .replaceAll(/\s\w/g, match => match.charAt(1).toUpperCase())
+        .replaceAll(/\s\w/g, (match) => match.charAt(1).toUpperCase())
         // Remove leading spaces
         .replaceAll(/\s+/g, '')
         // Return the first letter in lowercase and the rest as-is
-        .replace(/^\w/, match => match.toLowerCase());
+        .replace(/^\w/, (match) => match.toLowerCase());
 
 /**
  * String to pascalcase (example: iterationCount)
@@ -24,7 +24,7 @@ export const camelCase = (str: string): string =>
 export const pascalCase = (str: string, separator = ' '): string =>
     str
         .split(separator)
-        .map(word => word.replace(/^\w/, char => char.toUpperCase()))
+        .map((word) => word.replace(/^\w/, (char) => char.toUpperCase()))
         .join('');
 
 /**
@@ -34,7 +34,7 @@ export const pascalCase = (str: string, separator = ' '): string =>
  */
 export const kebabCase = (str: string): string =>
     str
-        .replaceAll(/[a-z][A-Z]/g, match => `${match.charAt(0)}-${match.charAt(1)}`)
+        .replaceAll(/[a-z][A-Z]/g, (match) => `${match.charAt(0)}-${match.charAt(1)}`)
         .replaceAll(/[\s_]/g, '-')
         .toLowerCase();
 
@@ -67,7 +67,7 @@ export const removeZeroWidthSpace = (str: string): string =>
  * @returns boolean
  */
 export const endsWithAny = (data: string, items: string[]): boolean =>
-    items.some(element => data.endsWith(element));
+    items.some((element) => data.endsWith(element));
 
 /**
  * Check whether string starts with any item in the array
@@ -76,7 +76,7 @@ export const endsWithAny = (data: string, items: string[]): boolean =>
  * @returns boolean
  */
 export const startsWithAny = (data: string, items: string[]): boolean =>
-    items.some(element => data.startsWith(element));
+    items.some((element) => data.startsWith(element));
 
 /**
  * Validate if string is a valid UUID

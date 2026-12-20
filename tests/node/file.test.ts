@@ -1,6 +1,10 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import * as fs from 'node:fs/promises';
 import * as fsSync from 'node:fs';
+import * as fs from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+
 import {
     atomicWriteFile,
     createDirIfNotExists,
@@ -9,10 +13,8 @@ import {
     isFileExists,
     readDirRecursive,
     readJsonFile,
-    writeJsonFile,
+    writeJsonFile
 } from '../../src/node/file';
-import path from 'node:path';
-import { tmpdir } from 'node:os';
 
 describe('readDirRecursive', () => {
     it('should read files from directory recursively', async () => {
@@ -24,8 +26,8 @@ describe('readDirRecursive', () => {
 
         const files = await readDirRecursive(testDir);
         expect(files.length).toBe(2);
-        expect(files.some(f => f.endsWith('file1.txt'))).toBe(true);
-        expect(files.some(f => f.endsWith('file2.txt'))).toBe(true);
+        expect(files.some((f) => f.endsWith('file1.txt'))).toBe(true);
+        expect(files.some((f) => f.endsWith('file2.txt'))).toBe(true);
 
         await fs.rm(testDir, { recursive: true, force: true });
     });
@@ -36,7 +38,7 @@ describe('readDirRecursive', () => {
         await fs.writeFile(path.join(testDir, 'a', 'b', 'c', 'deep.txt'), 'content');
 
         const files = await readDirRecursive(testDir);
-        expect(files.some(f => f.endsWith('deep.txt'))).toBe(true);
+        expect(files.some((f) => f.endsWith('deep.txt'))).toBe(true);
 
         await fs.rm(testDir, { recursive: true, force: true });
     });

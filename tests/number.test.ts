@@ -1,10 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
 import {
     addZero,
     generateNumberWithLength,
     getRandomNumber,
     nFormatter,
-    rangeParser,
+    rangeParser
 } from '../src/number';
 
 describe('test rangeParser', () => {
@@ -75,7 +76,7 @@ describe('random-based functions', () => {
                     { expected: 10, max: 10, min: 0, random: 1 },
                     { expected: 5, max: 15, min: 5, random: 0 },
                     { expected: 15, max: 15, min: 5, random: 1 },
-                    { expected: 12.5, max: 20, min: 10, random: 0.25 },
+                    { expected: 12.5, max: 20, min: 10, random: 0.25 }
                 ];
 
                 testCases.forEach(({ random, min, max, expected }) => {
@@ -131,16 +132,16 @@ describe('random-based functions', () => {
             describe('error cases', () => {
                 it('should throw error for zero length', () => {
                     expect(() => generateNumberWithLength(0)).toThrow(
-                        'Length must be greater than zero',
+                        'Length must be greater than zero'
                     );
                 });
 
                 it('should throw error for negative length', () => {
                     expect(() => generateNumberWithLength(-1)).toThrow(
-                        'Length must be greater than zero',
+                        'Length must be greater than zero'
                     );
                     expect(() => generateNumberWithLength(-5)).toThrow(
-                        'Length must be greater than zero',
+                        'Length must be greater than zero'
                     );
                 });
             });
@@ -149,7 +150,7 @@ describe('random-based functions', () => {
                 it('should always return numbers with correct length', () => {
                     const lengths = [1, 2, 3, 4, 5];
 
-                    lengths.forEach(length => {
+                    lengths.forEach((length) => {
                         const result = generateNumberWithLength(length);
                         expect(result.toString()).toHaveLength(length);
                         expect(result).toBeGreaterThanOrEqual(10 ** (length - 1));

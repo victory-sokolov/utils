@@ -1,21 +1,22 @@
 import { expect, vi } from 'vitest';
+
 import {
     cameraEnvironment,
     getVideoConstraint,
     startCamera,
-    stopCamera,
+    stopCamera
 } from '../../src/browser/video';
 
 const createVideoMock = () => {
     const srcObjectSetter = vi.fn();
     const videoMock = {
         onloadedmetadata: vi.fn(),
-        play: vi.fn(),
+        play: vi.fn()
     };
     Object.defineProperty(videoMock, 'srcObject', {
         configurable: true,
         get: vi.fn(),
-        set: srcObjectSetter,
+        set: srcObjectSetter
     });
     return { srcObjectSetter, videoMock };
 };
@@ -36,7 +37,7 @@ describe('test camera', () => {
 
             expect(getVideoConstraint()).toStrictEqual({
                 height: { exact: 480 },
-                width: { exact: 640 },
+                width: { exact: 640 }
             });
         });
 
@@ -47,17 +48,20 @@ describe('test camera', () => {
 
             expect(getVideoConstraint()).toStrictEqual({
                 height: { exact: 240 },
-                width: { exact: 320 },
+                width: { exact: 320 }
             });
         });
 
         it('should return mobile constraints if on mobile device', () => {
-            Object.defineProperty(navigator, 'userAgent', { configurable: true, value: 'iPhone' });
+            Object.defineProperty(navigator, 'userAgent', {
+                configurable: true,
+                value: 'iPhone'
+            });
 
             expect(getVideoConstraint()).toStrictEqual({
                 facingMode: 'environment',
                 height: { ideal: window.screen.height },
-                width: { ideal: window.screen.width },
+                width: { ideal: window.screen.width }
             });
         });
     });
@@ -69,11 +73,11 @@ describe('test camera', () => {
                 addTextTrack: vi.fn(),
                 canPlayType: vi.fn(),
                 captureStream: vi.fn(),
-                fastSeek: vi.fn(),
+                fastSeek: vi.fn()
             });
             const getUserMediaMock = vi.fn();
             (navigator as any).mediaDevices = {
-                getUserMedia: getUserMediaMock,
+                getUserMedia: getUserMediaMock
             };
 
             await startCamera(true, extendedVideoMock as HTMLVideoElement);
@@ -85,34 +89,38 @@ describe('test camera', () => {
 
         it('should handle getUserMedia error', async () => {
             const { videoMock } = createVideoMock();
-            const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+            const consoleErrorSpy = vi
+                .spyOn(console, 'error')
+                .mockImplementation(() => {});
             const mockError = {
                 message: 'Permission denied',
                 name: 'NotAllowedError',
                 toString() {
                     return 'NotAllowedError: Permission denied';
-                },
+                }
             };
             const getUserMediaMock = vi.fn().mockRejectedValue(mockError);
             (navigator as any).mediaDevices = {
-                getUserMedia: getUserMediaMock,
+                getUserMedia: getUserMediaMock
             };
 
             await expect(startCamera(false, videoMock as any)).rejects.toEqual(mockError);
 
             expect(consoleErrorSpy).toHaveBeenCalledWith(
-                'An error occurred! NotAllowedError: Permission denied',
+                'An error occurred! NotAllowedError: Permission denied'
             );
             consoleErrorSpy.mockRestore();
         });
 
         it('should handle no getUserMedia support', async () => {
             const { videoMock } = createVideoMock();
-            const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+            const consoleErrorSpy = vi
+                .spyOn(console, 'error')
+                .mockImplementation(() => {});
             (navigator as any).mediaDevices = undefined;
 
             await expect(startCamera(false, videoMock as any)).rejects.toThrow(
-                'getUserMedia not supported',
+                'getUserMedia not supported'
             );
 
             expect(consoleErrorSpy).toHaveBeenCalledWith('getUserMedia not supported');

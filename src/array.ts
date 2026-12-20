@@ -1,5 +1,5 @@
-import type { Collection, IndexCallback, Maybe } from './types';
 import { hasProperty, isString } from './is';
+import type { Collection, IndexCallback, Maybe } from './types';
 
 /**
  * Flatten nested array into 1 dimensional array
@@ -53,7 +53,7 @@ export const uniqueBy = <T, K>(items: readonly T[], selectKey: (item: T) => K): 
  * @returns Array with removed items
  */
 export const removeItem = <T>(array: Collection<T>, values: T[]): Collection<T> =>
-    array.filter(item => !values.includes(item));
+    array.filter((item) => !values.includes(item));
 
 /**
  * Get random unique items from array
@@ -86,7 +86,7 @@ export const randomItem = <T>(arr: T[], count: number): T[] => {
  */
 export const shuffleArray = <T>(arr: Collection<T>): Collection<T> =>
     arr
-        .map(value => ({ sort: Math.random(), value }))
+        .map((value) => ({ sort: Math.random(), value }))
         .toSorted((first, second) => first.sort - second.sort)
         .map(({ value }) => value);
 
@@ -95,7 +95,9 @@ export const shuffleArray = <T>(arr: Collection<T>): Collection<T> =>
  * @param array - Array of objects to sort
  * @returns Sorted array of objects
  */
-export const sortAsc = <T extends { key: string | number }>(array: readonly T[]): readonly T[] =>
+export const sortAsc = <T extends { key: string | number }>(
+    array: readonly T[]
+): readonly T[] =>
     [...array].toSorted((first, second) => {
         if (first.key < second.key) {
             return -1;
@@ -123,7 +125,7 @@ const fSort = (firstValue: number, secondValue: number): number => {
  */
 export const sort = <T extends Record<string, unknown>>(
     arr: T[],
-    fSorting?: (first: T, second: T) => number,
+    fSorting?: (first: T, second: T) => number
 ): T[] => {
     const copyArray = [...arr];
     const fn =
@@ -146,7 +148,7 @@ export const sort = <T extends Record<string, unknown>>(
 export const sortBy = <T extends Record<string, unknown>>(
     arr: T[] = [],
     order = 1,
-    key = '',
+    key = ''
 ): T[] => {
     if (!isString(key) || arr.length === 0 || !hasProperty(arr[0], key)) {
         return arr;
@@ -215,7 +217,7 @@ const resolveIndex = <T>(index: number | IndexCallback<T>, arr: T[]): number => 
 const getValidIndex = <T>(
     index: number | IndexCallback<T>,
     arr: Maybe<T[]>,
-    allowEnd = false,
+    allowEnd = false
 ): number => {
     if (!arr) {
         return -1;
@@ -238,7 +240,7 @@ const getValidIndex = <T>(
 const modifyAtIndex = <T>(
     index: number | IndexCallback<T>,
     arr: Maybe<T[]>,
-    modifier: (arr: T[], indexAt: number) => T[],
+    modifier: (arr: T[], indexAt: number) => T[]
 ): T[] => {
     if (!arr) {
         return [];
@@ -260,7 +262,7 @@ const modifyAtIndex = <T>(
 export const insertItemAtIndex = <T>(
     index: number | IndexCallback<T>,
     value: T,
-    arr?: Maybe<T[]>,
+    arr?: Maybe<T[]>
 ): T[] => {
     if (!arr) {
         return [];
@@ -282,12 +284,12 @@ export const insertItemAtIndex = <T>(
 export const replaceItemAtIndex = <T>(
     index: number | IndexCallback<T>,
     newValue: T,
-    arr?: Maybe<T[]>,
+    arr?: Maybe<T[]>
 ): T[] =>
     modifyAtIndex(index, arr, (array, idx) => [
         ...array.slice(0, idx),
         newValue,
-        ...array.slice(idx + 1),
+        ...array.slice(idx + 1)
     ]);
 
 /**
@@ -296,8 +298,14 @@ export const replaceItemAtIndex = <T>(
  * @param arr - The array to remove from
  * @returns New array with the item removed
  */
-export const removeItemAtIndex = <T>(index: number | IndexCallback<T>, arr?: Maybe<T[]>): T[] =>
-    modifyAtIndex(index, arr, (array, idx) => [...array.slice(0, idx), ...array.slice(idx + 1)]);
+export const removeItemAtIndex = <T>(
+    index: number | IndexCallback<T>,
+    arr?: Maybe<T[]>
+): T[] =>
+    modifyAtIndex(index, arr, (array, idx) => [
+        ...array.slice(0, idx),
+        ...array.slice(idx + 1)
+    ]);
 
 /**
  * Find median value of an array
@@ -328,7 +336,7 @@ export const median = (arr: number[]): number => {
  */
 export const intersection = <T>(arr1: T[], arr2: T[]): T[] => {
     const set = new Set(arr1);
-    return [...new Set(arr2)].filter(item => set.has(item));
+    return [...new Set(arr2)].filter((item) => set.has(item));
 };
 
 /**
@@ -388,7 +396,7 @@ export const chunk = <T>(arr: readonly T[], size: number): T[][] => {
  */
 export const groupBy = <T, K extends string | number | symbol>(
     arr: readonly T[],
-    getKey: (item: T) => K,
+    getKey: (item: T) => K
 ): Record<K, T[]> => {
     const result: Record<K, T[]> = {} as Record<K, T[]>;
     for (const item of arr) {
@@ -416,11 +424,11 @@ export const zip = <T extends readonly unknown[]>(
         return [];
     }
 
-    const minLength = Math.min(...arrays.map(arr => arr.length));
+    const minLength = Math.min(...arrays.map((arr) => arr.length));
     const result: T[] = [];
 
     for (let index = 0; index < minLength; index += 1) {
-        const tuple = arrays.map(arr => arr[index]) as unknown as T;
+        const tuple = arrays.map((arr) => arr[index]) as unknown as T;
         result.push(tuple);
     }
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import {
     deepClone,
     filterFalsyFromObject,
@@ -13,7 +14,7 @@ import {
     pick,
     removeEmpty,
     unionWithExclusion,
-    uniqueObject,
+    uniqueObject
 } from '../src/object';
 
 describe('omit', () => {
@@ -25,7 +26,7 @@ describe('omit', () => {
     it('should remove keys from array of objects', () => {
         const obj = [
             { a: 1, b: 2, c: 3 },
-            { a: 4, b: 5, c: 6 },
+            { a: 4, b: 5, c: 6 }
         ];
         expect(omit(obj, 'a', 'c')).toStrictEqual([{ b: 2 }, { b: 5 }]);
     });
@@ -55,7 +56,7 @@ describe('omit types', () => {
     it('should infer correct return type for array of objects', () => {
         const arr = [
             { a: 1, b: 2 },
-            { a: 3, b: 4 },
+            { a: 3, b: 4 }
         ];
         const result = omit(arr, 'a');
 
@@ -156,12 +157,12 @@ describe('uniqueObject', () => {
         const data = [
             { id: 1, name: 'a' },
             { id: 1, name: 'b' },
-            { id: 2, name: 'c' },
+            { id: 2, name: 'c' }
         ];
         const result = uniqueObject(data, 'id');
         expect(result).toStrictEqual([
             { id: 1, name: 'b' },
-            { id: 2, name: 'c' },
+            { id: 2, name: 'c' }
         ]);
     });
 });
@@ -180,7 +181,7 @@ describe('objectEntries', () => {
         const entries = objectEntries(obj);
         expect(entries).toStrictEqual([
             ['a', 1],
-            ['b', 2],
+            ['b', 2]
         ]);
     });
 });
@@ -190,12 +191,12 @@ describe('getUniqueByKey', () => {
         const arr = [
             { id: 1, name: 'a' },
             { id: 1, name: 'b' },
-            { id: 2, name: 'c' },
+            { id: 2, name: 'c' }
         ];
         const result = getUniqueByKey(arr, 'id');
         expect(result).toStrictEqual([
             { id: 1, name: 'b' },
-            { id: 2, name: 'c' },
+            { id: 2, name: 'c' }
         ]);
     });
 });
@@ -213,13 +214,13 @@ describe('flattenObject', () => {
             key: 'value',
             student: {
                 age: 34,
-                name: 'Student1',
-            },
+                name: 'Student1'
+            }
         };
         expect(flattenObject(obj)).toStrictEqual({
             age: 34,
             key: 'value',
-            name: 'Student1',
+            name: 'Student1'
         });
     });
 });
@@ -233,11 +234,11 @@ describe('filterFalsyFromObject', () => {
     it('should remove falsy values from the array of object', () => {
         const obj = [
             { a: 1, b: 0, c: false, d: null, e: undefined },
-            { a: null, b: 12, c: 'hello', d: { a: 1 }, e: [], f: {} },
+            { a: null, b: 12, c: 'hello', d: { a: 1 }, e: [], f: {} }
         ];
         expect(filterFalsyFromObject(obj)).toStrictEqual([
             { a: 1 },
-            { b: 12, c: 'hello', d: { a: 1 } },
+            { b: 12, c: 'hello', d: { a: 1 } }
         ]);
     });
 
@@ -245,7 +246,7 @@ describe('filterFalsyFromObject', () => {
         const obj = { a: 1, timestamp: '2025-02-15T00:00:00.000Z' };
         expect(filterFalsyFromObject(obj)).toStrictEqual({
             a: 1,
-            timestamp: '2025-02-15T00:00:00.000Z',
+            timestamp: '2025-02-15T00:00:00.000Z'
         });
     });
 
@@ -253,7 +254,7 @@ describe('filterFalsyFromObject', () => {
         const obj = { a: 1, date: new Date('2025-02-15T00:00:00.000Z') };
         expect(filterFalsyFromObject(obj)).toStrictEqual({
             a: 1,
-            date: new Date('2025-02-15T00:00:00.000Z'),
+            date: new Date('2025-02-15T00:00:00.000Z')
         });
     });
 });
@@ -267,7 +268,7 @@ describe('unionWithExclusion', () => {
             b: 3,
             c: 4,
             d: 5,
-            f: 6,
+            f: 6
         });
     });
 
@@ -277,7 +278,7 @@ describe('unionWithExclusion', () => {
         expect(unionWithExclusion(left, right)).toStrictEqual({
             a: { x: 1, y: 3 },
             b: 2,
-            c: 4,
+            c: 4
         });
     });
 });
@@ -286,7 +287,7 @@ describe('flip', () => {
     it('fLip object keys with its values', () => {
         const obj = {
             x: 1,
-            y: 2,
+            y: 2
         };
         expect(flip(obj)).toStrictEqual({ 1: 'x', 2: 'y' });
     });
@@ -295,9 +296,9 @@ describe('flip', () => {
 describe('omitBy', () => {
     it('should remove properties where predicate returns true', () => {
         const obj = { a: 1, b: null, c: undefined, d: '' };
-        expect(omitBy(obj, v => v === null || v === undefined)).toStrictEqual({
+        expect(omitBy(obj, (v) => v === null || v === undefined)).toStrictEqual({
             a: 1,
-            d: '',
+            d: ''
         });
     });
 
@@ -308,7 +309,7 @@ describe('omitBy', () => {
 
     it('should return empty object when all properties match', () => {
         const obj = { a: null, b: undefined };
-        expect(omitBy(obj, v => v === null || v === undefined)).toStrictEqual({});
+        expect(omitBy(obj, (v) => v === null || v === undefined)).toStrictEqual({});
     });
 });
 
@@ -337,12 +338,12 @@ describe('removeEmpty', () => {
         const obj = {
             a: 1,
             b: { c: null, d: 'hello', e: { f: [] } },
-            g: [null, 1, { h: '' }],
+            g: [null, 1, { h: '' }]
         };
         expect(removeEmpty(obj)).toStrictEqual({
             a: 1,
             b: { d: 'hello' },
-            g: [1],
+            g: [1]
         });
     });
 

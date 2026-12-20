@@ -7,16 +7,21 @@ export type AnyAsyncFunc<Input extends unknown[] = unknown[], Output = unknown> 
     ...args: Input
 ) => Promise<Output>;
 
-type FirstParameter<F extends AnyFunc> = F extends (arg: infer P, ...args: never) => unknown
+type FirstParameter<F extends AnyFunc> = F extends (
+    arg: infer P,
+    ...args: never
+) => unknown
     ? P
     : never;
 
 // Helper type to get the parameter types of a function
-type ParametersOf<F extends AnyFunc> = F extends (...args: infer P) => unknown ? P : never;
+type ParametersOf<F extends AnyFunc> = F extends (...args: infer P) => unknown
+    ? P
+    : never;
 
 type LastFnReturnType<F extends AnyFunc[], Else = never> = F extends [
     ...never[],
-    (...arg: never) => infer R,
+    (...arg: never) => infer R
 ]
     ? R
     : Else;
@@ -78,7 +83,7 @@ export function pipe<FirstFn extends AnyFunc, F extends AnyFunc[]>(
 ): unknown {
     if (typeof argOrFirstFn === 'function') {
         const allFns = [firstFnOrSecondFn, ...fns].filter(
-            (fn): fn is AnyFunc => typeof fn === 'function',
+            (fn): fn is AnyFunc => typeof fn === 'function'
         );
         let result = (argOrFirstFn as AnyFunc)();
         for (const fn of allFns) {

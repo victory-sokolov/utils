@@ -9,23 +9,26 @@ import path from 'node:path';
  * @param initialList List of files
  * @returns List of the files from directory
  */
-export const readDirRecursive = (dir: string, initialList: string[] = []): Promise<string[]> => {
+export const readDirRecursive = (
+    dir: string,
+    initialList: string[] = []
+): Promise<string[]> => {
     const exclude = new Set(['node_modules', '.venv', '.env']);
 
-    return readdir(dir).then(files => {
-        const filePaths = files.map(file => path.join(dir, file));
+    return readdir(dir).then((files) => {
+        const filePaths = files.map((file) => path.join(dir, file));
 
         return Promise.all(
-            filePaths.map(filePath =>
-                stat(filePath).then(fileStat => {
+            filePaths.map((filePath) =>
+                stat(filePath).then((fileStat) => {
                     const fileName = path.basename(filePath);
                     if (fileStat.isDirectory() && !exclude.has(fileName)) {
                         return readDirRecursive(filePath, []);
                     }
                     return [filePath];
-                }),
-            ),
-        ).then(results => {
+                })
+            )
+        ).then((results) => {
             const allFiles = results.flat();
             return [...initialList, ...allFiles];
         });
@@ -62,11 +65,11 @@ export const readJsonFile = async (filePath: string): Promise<unknown> =>
 /** Write via a uniquely named temporary sibling and atomically rename it. */
 export const atomicWriteFile = async (
     filePath: string,
-    data: string | Uint8Array,
+    data: string | Uint8Array
 ): Promise<void> => {
     const temp = path.join(
         path.dirname(filePath),
-        `.${path.basename(filePath)}.${randomUUID()}.tmp`,
+        `.${path.basename(filePath)}.${randomUUID()}.tmp`
     );
     const handle = await open(temp, 'wx', 0o600);
     try {
@@ -86,10 +89,11 @@ export const atomicWriteFile = async (
 export const writeJsonFile = async (
     filePath: string,
     data: unknown,
-    pretty = true,
+    pretty = true
 ): Promise<void> => {
     const content = JSON.stringify(data, null, Number(pretty) * 2);
-    if (typeof content !== 'string') throw new TypeError('Value is not JSON serializable');
+    if (typeof content !== 'string')
+        throw new TypeError('Value is not JSON serializable');
     await atomicWriteFile(filePath, content);
 };
 

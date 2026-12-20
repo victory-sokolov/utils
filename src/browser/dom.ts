@@ -8,7 +8,7 @@ import { kebabCase } from '@/string.js';
  */
 export const $ = (
     selector: string,
-    context: Document | HTMLElement = document,
+    context: Document | HTMLElement = document
 ): HTMLElement | null => context.querySelector(selector);
 
 /**
@@ -19,7 +19,7 @@ export const $ = (
  */
 export const $$ = (
     selector: string,
-    context: Document | HTMLElement = document,
+    context: Document | HTMLElement = document
 ): NodeListOf<HTMLElement> => context.querySelectorAll(selector);
 
 // Styles

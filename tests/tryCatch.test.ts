@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
+
 import { isFailure, isSuccess, tryCatch } from '../src/try-catch';
 
 class CustomError extends Error {
     constructor(
         message: string,
         public status?: number,
-        public cause?: unknown,
+        public cause?: unknown
     ) {
         super(message);
         this.name = 'CustomError';
@@ -21,7 +22,7 @@ const expectErrorResult = (
     ErrorClass: new (message: string, status?: number, cause?: unknown) => Error,
     message: string,
     status: number,
-    options?: { cause?: unknown },
+    options?: { cause?: unknown }
 ) => {
     expect(result.data).toBeNull();
     expect(result.error).toBeInstanceOf(ErrorClass);
@@ -83,7 +84,7 @@ describe('tryCatch', () => {
             () => {
                 throw new Error(errorMessage);
             },
-            { ErrorClass: CustomError },
+            { ErrorClass: CustomError }
         );
         expectErrorResult(result, CustomError, errorMessage, 500);
     });
@@ -91,13 +92,13 @@ describe('tryCatch', () => {
     it('should preserve status from thrown error if ErrorClass is used and error has status', async () => {
         const errorMessage = 'API failed';
         const thrownError = Object.assign(new Error(errorMessage), {
-            status: 404,
+            status: 404
         });
         const result = await tryCatch(
             () => {
                 throw thrownError;
             },
-            { ErrorClass: CustomError },
+            { ErrorClass: CustomError }
         );
         expectErrorResult(result, CustomError, errorMessage, 404);
     });
@@ -108,7 +109,7 @@ describe('tryCatch', () => {
             () => {
                 throw new Error(errorMessage);
             },
-            { ErrorClass: CustomError, defaultStatus: 400 },
+            { ErrorClass: CustomError, defaultStatus: 400 }
         );
         expectErrorResult(result, CustomError, errorMessage, 400);
     });
@@ -118,7 +119,7 @@ describe('tryCatch', () => {
             () => {
                 throw new Error('Something went wrong');
             },
-            { ErrorClass: CustomError, defaultStatus: 503 },
+            { ErrorClass: CustomError, defaultStatus: 503 }
         );
         expectErrorResult(result, CustomError, 'Something went wrong', 503);
     });
@@ -139,7 +140,7 @@ describe('tryCatch', () => {
             () => {
                 throw originalError;
             },
-            { ErrorClass: CustomError },
+            { ErrorClass: CustomError }
         );
         expect(result.data).toBeNull();
         expect(result.error).toBe(originalError);
@@ -148,7 +149,7 @@ describe('tryCatch', () => {
     it('should capture the cause property if present in the thrown error', async () => {
         const innerError = new Error('Database connection failed');
         const thrownError = Object.assign(new Error('Operation failed'), {
-            cause: innerError,
+            cause: innerError
         });
         const result = await tryCatch(() => {
             throw thrownError;
@@ -160,16 +161,16 @@ describe('tryCatch', () => {
         const innerError = new Error('Network issue');
         const thrownError = Object.assign(new Error('External service call failed'), {
             cause: innerError,
-            status: 502,
+            status: 502
         });
         const result = await tryCatch(
             () => {
                 throw thrownError;
             },
-            { ErrorClass: CustomError, defaultStatus: 500 },
+            { ErrorClass: CustomError, defaultStatus: 500 }
         );
         expectErrorResult(result, CustomError, 'External service call failed', 502, {
-            cause: innerError,
+            cause: innerError
         });
     });
 
@@ -229,7 +230,7 @@ describe('tryCatch', () => {
 
         it('should accept a Promise with custom ErrorClass', async () => {
             const result = await tryCatch(Promise.reject(new Error('custom fail')), {
-                ErrorClass: CustomError,
+                ErrorClass: CustomError
             });
             expect(result.data).toBeNull();
             expect(result.error).toBeInstanceOf(CustomError);

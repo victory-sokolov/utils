@@ -1,16 +1,16 @@
 import type { Maybe } from './types';
 
-interface CacheAPI<T = unknown> {
+type CacheAPI<T = unknown> = {
     clear: () => void;
     get: (key: string) => Maybe<T>;
     has: (key: string) => boolean;
     remove: (key: string) => void;
     set: (key: string, value: T) => void;
     readonly size: number;
-}
+};
 
 /** LRU cache API with TTL support */
-export interface LRUCacheAPI<T = unknown> extends CacheAPI<T> {
+export type LRUCacheAPI<T = unknown> = {
     /** Get a value, returning null if expired or not found */
     get: (key: string) => Maybe<T>;
     /** Set a value with automatic expiration based on TTL */
@@ -23,12 +23,12 @@ export interface LRUCacheAPI<T = unknown> extends CacheAPI<T> {
     clear: () => void;
     /** Current number of entries */
     readonly size: number;
-}
+} & CacheAPI<T>;
 
-interface CacheEntry<T> {
+type CacheEntry<T> = {
     expiresAt: number;
     value: T;
-}
+};
 
 /**
  * Creates a simple cache without eviction or expiration.
@@ -60,7 +60,7 @@ export const cache = <T = unknown>(): CacheAPI<T> => {
 
         get size(): number {
             return store.size;
-        },
+        }
     };
 };
 
@@ -97,7 +97,7 @@ const createLruSet =
 
         store.set(key, {
             expiresAt: Date.now() + ttl,
-            value,
+            value
         });
     };
 
@@ -130,7 +130,7 @@ export const lruCache = <T = unknown>(maxSize: number, ttl: number): LRUCacheAPI
 
         get size(): number {
             return store.size;
-        },
+        }
     };
 };
 
@@ -143,7 +143,7 @@ export const lruCache = <T = unknown>(maxSize: number, ttl: number): LRUCacheAPI
 export const withCache = <TArgs extends unknown[], TResult>(
     fn: (...args: TArgs) => Promise<TResult>,
     cacheInstance: LRUCacheAPI<{ cached: boolean; result: TResult }>,
-    getKey: (...args: TArgs) => string,
+    getKey: (...args: TArgs) => string
 ): ((...args: TArgs) => Promise<{ cached: boolean; result: TResult }>) =>
     (() => {
         const inFlight = new Map<string, Promise<TResult>>();
@@ -157,16 +157,16 @@ export const withCache = <TArgs extends unknown[], TResult>(
 
             const existing = inFlight.get(key);
             if (existing) {
-                return existing.then(result => ({ cached: true, result }));
+                return existing.then((result) => ({ cached: true, result }));
             }
 
-            const pending = fn(...args).then(result => {
+            const pending = fn(...args).then((result) => {
                 cacheInstance.set(key, { cached: false, result });
                 return result;
             });
             inFlight.set(key, pending);
             return pending
-                .then(result => ({ cached: false, result }))
+                .then((result) => ({ cached: false, result }))
                 .finally(() => inFlight.delete(key));
         };
     })();

@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
 import { cache, lruCache, type LRUCacheAPI, withCache } from '../src/cache';
 
 describe('cache', () => {
@@ -290,7 +291,7 @@ describe('withCache', () => {
     it('should cache function results', async () => {
         const callCount = { current: 0 };
         const fn = createTestFn(callCount);
-        const cachedFn = withCache(fn, createTestCache(), x => `key:${x}`);
+        const cachedFn = withCache(fn, createTestCache(), (x) => `key:${x}`);
 
         const result1 = await cachedFn(5);
         expect(result1).toStrictEqual({ cached: false, result: 10 });
@@ -306,7 +307,7 @@ describe('withCache', () => {
         let resolveResult: ((value: number) => void) | undefined;
         const fn = (): Promise<number> => {
             callCount += 1;
-            return new Promise(resolve => {
+            return new Promise((resolve) => {
                 resolveResult = resolve;
             });
         };
@@ -322,7 +323,7 @@ describe('withCache', () => {
     it('should use different cache keys for different arguments', async () => {
         const callCount = { current: 0 };
         const fn = createTestFn(callCount);
-        const cachedFn = withCache(fn, createTestCache(), x => `key:${x}`);
+        const cachedFn = withCache(fn, createTestCache(), (x) => `key:${x}`);
 
         await cachedFn(1);
         await cachedFn(2);
@@ -383,7 +384,7 @@ describe('withCache', () => {
             return x;
         };
 
-        const cachedFn = withCache(fn, testCache, x => `key:${x}`);
+        const cachedFn = withCache(fn, testCache, (x) => `key:${x}`);
 
         await cachedFn(1);
         await cachedFn(2);

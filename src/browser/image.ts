@@ -1,7 +1,7 @@
-interface ImageDimension {
+type ImageDimension = {
     width: number;
     height: number;
-}
+};
 
 /**
  * Get image dimension from dataUrl string
@@ -19,7 +19,8 @@ export const getImageDimensions = (dataUrl: string): Promise<ImageDimension> => 
  * @param imageData Imagedata as a string
  * @returns encoded image data for image tag
  */
-export const setBase64Img = (imageData: string): string => `data:image/png;base64,${imageData}`;
+export const setBase64Img = (imageData: string): string =>
+    `data:image/png;base64,${imageData}`;
 
 /**
  * Convert file to base64 encoded format
@@ -33,21 +34,21 @@ export const fileToBase64 = (file: Blob): Promise<string | ArrayBuffer | null> =
             () => {
                 resolve(reader.result);
             },
-            { once: true },
+            { once: true }
         );
         reader.addEventListener(
             'error',
             () => {
                 reject(reader.error ?? new Error('File read error'));
             },
-            { once: true },
+            { once: true }
         );
         reader.addEventListener(
             'abort',
             () => {
                 reject(reader.error ?? new Error('File read aborted'));
             },
-            { once: true },
+            { once: true }
         );
         reader.readAsDataURL(file);
     });

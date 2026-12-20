@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { getCmdArgs } from '../../src/node/utils';
 
 describe('getCmdArgs', () => {
@@ -6,7 +7,7 @@ describe('getCmdArgs', () => {
         const originalArgv = process.argv;
         Object.defineProperty(process, 'argv', {
             value: ['node', 'script.js', '--foo', 'bar', '--baz'],
-            writable: true,
+            writable: true
         });
         expect(getCmdArgs()).toStrictEqual(['--foo', 'bar', '--baz']);
         Object.defineProperty(process, 'argv', { value: originalArgv, writable: true });
@@ -16,7 +17,7 @@ describe('getCmdArgs', () => {
         const originalArgv = process.argv;
         Object.defineProperty(process, 'argv', {
             value: ['node', 'script.js'],
-            writable: true,
+            writable: true
         });
         expect(getCmdArgs()).toStrictEqual([]);
         Object.defineProperty(process, 'argv', { value: originalArgv, writable: true });
@@ -26,7 +27,7 @@ describe('getCmdArgs', () => {
         const originalArgv = process.argv;
         Object.defineProperty(process, 'argv', {
             value: ['node', 'script.js', '--name=John'],
-            writable: true,
+            writable: true
         });
         expect(getCmdArgs()).toStrictEqual(['--name=John']);
         Object.defineProperty(process, 'argv', { value: originalArgv, writable: true });
