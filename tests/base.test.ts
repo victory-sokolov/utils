@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
 import { bytesToSize, debounce, perfStart, perfStop, throttle, wait } from '../src/base';
 
 describe('bytesToSize', () => {
@@ -79,7 +80,9 @@ describe('timer-based functions', () => {
         });
 
         it('perfStop should calculate the correct elapsed time', () => {
-            vi.spyOn(performance, 'now').mockReturnValueOnce(1000).mockReturnValueOnce(2500);
+            vi.spyOn(performance, 'now')
+                .mockReturnValueOnce(1000)
+                .mockReturnValueOnce(2500);
 
             const startTime = perfStart();
             vi.advanceTimersByTime(1500);
@@ -87,7 +90,9 @@ describe('timer-based functions', () => {
 
             expect(result).toBe('Function took 1.50 seconds');
 
-            vi.spyOn(performance, 'now').mockReturnValueOnce(0).mockReturnValueOnce(12_345);
+            vi.spyOn(performance, 'now')
+                .mockReturnValueOnce(0)
+                .mockReturnValueOnce(12_345);
 
             const startTime2 = perfStart();
             vi.advanceTimersByTime(12_345);
@@ -96,7 +101,9 @@ describe('timer-based functions', () => {
         });
 
         it('perfStop should handle zero elapsed time', () => {
-            vi.spyOn(performance, 'now').mockReturnValueOnce(500).mockReturnValueOnce(500);
+            vi.spyOn(performance, 'now')
+                .mockReturnValueOnce(500)
+                .mockReturnValueOnce(500);
 
             const startTime = perfStart();
             const result = perfStop(startTime);

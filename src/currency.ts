@@ -1,4 +1,14 @@
-type Currency = 'USD' | 'EUR' | 'GBP' | 'JPY' | 'CAD' | 'AUD' | 'RUB' | 'INR' | 'CNY' | 'CHF';
+type Currency =
+    | 'USD'
+    | 'EUR'
+    | 'GBP'
+    | 'JPY'
+    | 'CAD'
+    | 'AUD'
+    | 'RUB'
+    | 'INR'
+    | 'CNY'
+    | 'CHF';
 
 const getFractionDigits = (dollars: number): number => {
     if (dollars % 1 === 0) {
@@ -14,8 +24,11 @@ const getFractionDigits = (dollars: number): number => {
  * @example
  * toDollars(1000); // '$10.00'
  */
-export const toDollars = (cents: number, currency: Currency = 'USD', locale = 'en-US'): string =>
-    (cents / 100).toLocaleString(locale, { currency, style: 'currency' });
+export const toDollars = (
+    cents: number,
+    currency: Currency = 'USD',
+    locale = 'en-US',
+): string => (cents / 100).toLocaleString(locale, { currency, style: 'currency' });
 
 /**
  * Format price in cents

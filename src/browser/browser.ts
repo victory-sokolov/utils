@@ -8,7 +8,11 @@ const devices = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i
  * @param fileName Output file name
  * @param contentType Output file type
  */
-export const dataToFile = (content: ArrayBuffer, fileName: string, contentType: string): void => {
+export const dataToFile = (
+    content: ArrayBuffer,
+    fileName: string,
+    contentType: string,
+): void => {
     const anchor = document.createElement('a');
     const file = new Blob([content], { type: contentType });
     const objectUrl = URL.createObjectURL(file);
@@ -81,7 +85,9 @@ export const isPageReloaded = (): boolean => {
     }
 
     if (typeof perf.getEntriesByType === 'function') {
-        const entries = perf.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+        const entries = perf.getEntriesByType(
+            'navigation',
+        ) as PerformanceNavigationTiming[];
         return entries.some(entry => entry.type === 'reload');
     }
 

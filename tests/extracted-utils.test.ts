@@ -14,13 +14,15 @@ describe('toCsv', () => {
                 ],
                 ['heading "two"', 'heading, one', 'carriage', 'newline'],
             ),
-        ).toBe('"heading ""two""","heading, one",carriage,newline\n"a""b","a,b","a\rb","a\nb"');
+        ).toBe(
+            '"heading ""two""","heading, one",carriage,newline\n"a""b","a,b","a\rb","a\nb"',
+        );
     });
 
     it('infers columns and preserves zero, false, and empty values', () => {
-        expect(toCsv([{ count: 0, enabled: false, note: null, details: { id: 1 } }])).toBe(
-            'count,enabled,note,details\n0,false,,"{""id"":1}"',
-        );
+        expect(
+            toCsv([{ count: 0, enabled: false, note: null, details: { id: 1 } }]),
+        ).toBe('count,enabled,note,details\n0,false,,"{""id"":1}"');
     });
 
     it('writes explicit headers for empty rows and omits inferred headers', () => {

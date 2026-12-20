@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
 import {
     dataToFile,
     detectDeviceType,
@@ -44,8 +45,12 @@ describe('browser utilities', () => {
             .mockImplementation((child: Node) => child);
         vi.spyOn(document.body, 'append').mockImplementation(() => {});
         clickSpy = vi.spyOn(mockAnchor, 'click');
-        createObjectURLSpy = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:mockurl');
-        revokeObjectURLSpy = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+        createObjectURLSpy = vi
+            .spyOn(URL, 'createObjectURL')
+            .mockReturnValue('blob:mockurl');
+        revokeObjectURLSpy = vi
+            .spyOn(URL, 'revokeObjectURL')
+            .mockImplementation(() => {});
     });
 
     afterEach(() => {
@@ -69,8 +74,9 @@ describe('browser utilities', () => {
             expect(createObjectURLSpy).toHaveBeenCalledWith(expect.any(Blob));
             expect(clickSpy).toHaveBeenCalledWith();
             expect(revokeObjectURLSpy).toHaveBeenCalledWith('blob:mockurl');
-            const mockAnchorAfterCall = (document.createElement as ReturnType<typeof vi.fn>).mock
-                .results[0]!.value;
+            const mockAnchorAfterCall = (
+                document.createElement as ReturnType<typeof vi.fn>
+            ).mock.results[0]!.value;
             expect(mockAnchorAfterCall.download).toBe(fileName);
         });
     });
@@ -162,12 +168,15 @@ describe('browser utilities', () => {
 
             downloadAsJson(testObject, fileName);
 
-            const mockAnchor = (document.createElement as ReturnType<typeof vi.fn>).mock.results[0]!
-                .value;
+            const mockAnchor = (document.createElement as ReturnType<typeof vi.fn>).mock
+                .results[0]!.value;
 
             expect(document.createElement).toHaveBeenCalledWith('a');
             expect(mockAnchor.setAttribute).toHaveBeenCalledWith('href', expectedDataStr);
-            expect(mockAnchor.setAttribute).toHaveBeenCalledWith('download', `${fileName}.json`);
+            expect(mockAnchor.setAttribute).toHaveBeenCalledWith(
+                'download',
+                `${fileName}.json`,
+            );
             expect(document.body.append).toHaveBeenCalledWith(mockAnchor);
             expect(mockAnchor.click).toHaveBeenCalledWith();
             expect(mockAnchor.remove).toHaveBeenCalledWith();
@@ -199,7 +208,9 @@ describe('browser utilities', () => {
         });
 
         it('should return true if entryType is "reload"', () => {
-            (window.performance.getEntriesByType as ReturnType<typeof vi.fn>).mockReturnValue([
+            (
+                window.performance.getEntriesByType as ReturnType<typeof vi.fn>
+            ).mockReturnValue([
                 {
                     entryType: 'navigation',
                     name: 'http://localhost/',
@@ -210,7 +221,9 @@ describe('browser utilities', () => {
         });
 
         it('should return false if entryType is not "reload"', () => {
-            (window.performance.getEntriesByType as ReturnType<typeof vi.fn>).mockReturnValue([
+            (
+                window.performance.getEntriesByType as ReturnType<typeof vi.fn>
+            ).mockReturnValue([
                 {
                     entryType: 'navigation',
                     name: 'http://localhost/',
@@ -221,7 +234,9 @@ describe('browser utilities', () => {
         });
 
         it('should return false if no navigation entries are found', () => {
-            (window.performance.getEntriesByType as ReturnType<typeof vi.fn>).mockReturnValue([]);
+            (
+                window.performance.getEntriesByType as ReturnType<typeof vi.fn>
+            ).mockReturnValue([]);
             expect(isPageReloaded()).toBe(false);
         });
 

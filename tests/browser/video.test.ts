@@ -1,4 +1,5 @@
 import { expect, vi } from 'vitest';
+
 import {
     cameraEnvironment,
     getVideoConstraint,
@@ -52,7 +53,10 @@ describe('test camera', () => {
         });
 
         it('should return mobile constraints if on mobile device', () => {
-            Object.defineProperty(navigator, 'userAgent', { configurable: true, value: 'iPhone' });
+            Object.defineProperty(navigator, 'userAgent', {
+                configurable: true,
+                value: 'iPhone',
+            });
 
             expect(getVideoConstraint()).toStrictEqual({
                 facingMode: 'environment',
@@ -85,7 +89,9 @@ describe('test camera', () => {
 
         it('should handle getUserMedia error', async () => {
             const { videoMock } = createVideoMock();
-            const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+            const consoleErrorSpy = vi
+                .spyOn(console, 'error')
+                .mockImplementation(() => {});
             const mockError = {
                 message: 'Permission denied',
                 name: 'NotAllowedError',
@@ -108,7 +114,9 @@ describe('test camera', () => {
 
         it('should handle no getUserMedia support', async () => {
             const { videoMock } = createVideoMock();
-            const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+            const consoleErrorSpy = vi
+                .spyOn(console, 'error')
+                .mockImplementation(() => {});
             (navigator as any).mediaDevices = undefined;
 
             await expect(startCamera(false, videoMock as any)).rejects.toThrow(

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { formatPrice, toDollars } from '../src/currency';
 
 describe('formatPrice', () => {

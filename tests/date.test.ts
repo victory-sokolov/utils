@@ -451,7 +451,10 @@ describe('formatDuration', () => {
 describe('formatLocalizedDate', () => {
     it('formats a date using explicit Intl options', () => {
         expect(
-            formatLocalizedDate('2026-01-01T00:00:00Z', { year: 'numeric', timeZone: 'UTC' }),
+            formatLocalizedDate('2026-01-01T00:00:00Z', {
+                year: 'numeric',
+                timeZone: 'UTC',
+            }),
         ).toBe('2026');
     });
 });

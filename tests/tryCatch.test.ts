@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { isFailure, isSuccess, tryCatch } from '../src/try-catch';
 
 class CustomError extends Error {

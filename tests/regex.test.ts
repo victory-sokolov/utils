@@ -1,4 +1,5 @@
 import { describe, expect } from 'vitest';
+
 import { isValidIPV4, isValidIPV6 } from '../src/ip';
 import { isValidEmail } from '../src/regex';
 

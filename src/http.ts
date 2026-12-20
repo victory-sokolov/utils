@@ -1,12 +1,12 @@
-export interface FetchOptions extends RequestInit {
+export type FetchOptions = {
     timeout?: number;
     formatHttpError?: (response: Response) => string;
-}
+} & RequestInit;
 
-export interface FetchResult<T> {
+export type FetchResult<T> = {
     data: T;
     response: Response;
-}
+};
 
 const fetchBody = async <T>(
     url: string,
@@ -32,7 +32,8 @@ const fetchBody = async <T>(
         const response = await fetch(url, requestOptions);
         if (!response.ok) {
             throw new Error(
-                formatHttpError?.(response) ?? `HTTP ${response.status}: ${response.statusText}`,
+                formatHttpError?.(response) ??
+                    `HTTP ${response.status}: ${response.statusText}`,
             );
         }
         return await readBody(response);
@@ -43,7 +44,10 @@ const fetchBody = async <T>(
 };
 
 /** Fetch a successful JSON response with a timeout covering headers and body. */
-export const fetchJson = <T>(url: string, options: FetchOptions = {}): Promise<FetchResult<T>> =>
+export const fetchJson = <T>(
+    url: string,
+    options: FetchOptions = {},
+): Promise<FetchResult<T>> =>
     fetchBody(url, options, async response => {
         const data = (await response.json()) as T;
         return { data, response };

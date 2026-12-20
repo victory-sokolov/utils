@@ -1,12 +1,20 @@
 import { describe, expect, it } from 'vitest';
+
 import { nanoid } from '../../src/crypto';
-import { decryptData, encryptData, hashString, validateHash } from '../../src/node/cryptography';
+import {
+    decryptData,
+    encryptData,
+    hashString,
+    validateHash,
+} from '../../src/node/cryptography';
 
 describe('cryptography', () => {
     describe('hashString', () => {
         it('should hash a string and return salt, hash, iterations, and keyLen', () => {
             const testString = 'myPassword123';
-            const { salt, hash, iterations, keyLen, digest } = hashString({ str: testString });
+            const { salt, hash, iterations, keyLen, digest } = hashString({
+                str: testString,
+            });
 
             expect(salt).toBeTypeOf('string');
             expect(hash).toBeTypeOf('string');
@@ -52,7 +60,9 @@ describe('cryptography', () => {
     describe('validateHash', () => {
         it('should validate a correct hash', () => {
             const testString = 'myPassword123';
-            const { salt, hash, iterations, keyLen, digest } = hashString({ str: testString });
+            const { salt, hash, iterations, keyLen, digest } = hashString({
+                str: testString,
+            });
 
             const isValid = validateHash({
                 digest,
@@ -68,7 +78,9 @@ describe('cryptography', () => {
         it('should invalidate an incorrect password', () => {
             const testString = 'myPassword123';
             const wrongString = 'wrongPassword';
-            const { salt, hash, iterations, keyLen, digest } = hashString({ str: testString });
+            const { salt, hash, iterations, keyLen, digest } = hashString({
+                str: testString,
+            });
 
             const isValid = validateHash({
                 digest,
@@ -83,7 +95,9 @@ describe('cryptography', () => {
 
         it('should invalidate a tampered hash', () => {
             const testString = 'myPassword123';
-            const { salt, hash, iterations, keyLen, digest } = hashString({ str: testString });
+            const { salt, hash, iterations, keyLen, digest } = hashString({
+                str: testString,
+            });
             // Use a character different from the first one to ensure tampering
             const firstChar = hash[0]!;
             const tamperChar = firstChar === 'a' ? 'b' : 'a';
@@ -102,7 +116,9 @@ describe('cryptography', () => {
 
         it('should invalidate a tampered salt', () => {
             const testString = 'myPassword123';
-            const { hash, salt, iterations, keyLen, digest } = hashString({ str: testString });
+            const { hash, salt, iterations, keyLen, digest } = hashString({
+                str: testString,
+            });
             // Tamper with the original salt that was used to create the hash
             const firstChar = salt[0]!;
             const tamperChar = firstChar === 'a' ? 'b' : 'a';
@@ -168,7 +184,9 @@ describe('cryptography', () => {
             const originalText = 'Another secret';
             return encryptData(originalText, secretKey).then(encrypted => {
                 const tamperedEncrypted = `${encrypted.slice(0, -5)}AAAAA`;
-                return expect(decryptData(tamperedEncrypted, secretKey)).rejects.toThrow();
+                return expect(
+                    decryptData(tamperedEncrypted, secretKey),
+                ).rejects.toThrow();
             });
         });
 
@@ -201,7 +219,8 @@ describe('cryptography', () => {
         });
 
         it('should only contain characters from the allowed alphabet', () => {
-            const alphabet = 'useandom-26T198340PX75pxJACKVERYMINDBUSHWOLF_GQZbfghjklqvwyzict';
+            const alphabet =
+                'useandom-26T198340PX75pxJACKVERYMINDBUSHWOLF_GQZbfghjklqvwyzict';
             const id = nanoid(100);
             for (const char of id) {
                 expect(alphabet.includes(char)).toBe(true);

@@ -135,14 +135,14 @@ export const dateTimeToCron = (date: Date): string => {
  * @param cronSyntax
  * @returns Date object
  */
-interface NormalizedCronValues {
+type NormalizedCronValues = {
     months: number;
     days: number;
     hours: number;
     minutes: number;
     dayOfWeek: number;
     year: number;
-}
+};
 
 const normalizeCronValue = (value: string, defaultValue: number): number => {
     if (value === '*' || !value) return defaultValue;
@@ -153,7 +153,14 @@ const normalizeCronValue = (value: string, defaultValue: number): number => {
 
 const createNextDate = (values: NormalizedCronValues): Date =>
     new Date(
-        Date.UTC(values.year, values.months - 1, values.days, values.hours, values.minutes, 0),
+        Date.UTC(
+            values.year,
+            values.months - 1,
+            values.days,
+            values.hours,
+            values.minutes,
+            0,
+        ),
     );
 
 const adjustToDayOfWeek = (date: Date, targetDay: number): void => {

@@ -7,7 +7,10 @@ import type { RecordObject } from './types';
  * @param keys - Keys to remove from object
  * @returns Object or array of objects with keys removed
  */
-export function omit<T extends object, const K extends keyof T>(obj: T, ...keys: K[]): Omit<T, K>;
+export function omit<T extends object, const K extends keyof T>(
+    obj: T,
+    ...keys: K[]
+): Omit<T, K>;
 export function omit<T extends object, const K extends keyof T>(
     arr: T[],
     ...keys: K[]
@@ -93,7 +96,9 @@ export const flattenObject = (obj: RecordObject): RecordObject => {
  */
 export function filterFalsyFromObject<T extends RecordObject>(obj: T): T;
 export function filterFalsyFromObject<T extends RecordObject>(arr: T[]): T[];
-export function filterFalsyFromObject<T extends RecordObject | RecordObject[]>(objOrArray: T): T {
+export function filterFalsyFromObject<T extends RecordObject | RecordObject[]>(
+    objOrArray: T,
+): T {
     const filterObject = <U extends RecordObject>(obj: U): U => {
         const result = {} as U;
         for (const key in obj) {
@@ -138,7 +143,10 @@ const processObject = (obj: RecordObject, result: RecordObject): void => {
     }
 };
 
-export const unionWithExclusion = (left: RecordObject, right: RecordObject): RecordObject => {
+export const unionWithExclusion = (
+    left: RecordObject,
+    right: RecordObject,
+): RecordObject => {
     const result: RecordObject = {};
     processObject(left, result);
     for (const key in right) {
@@ -287,7 +295,11 @@ const removeEmptyValue = <U>(val: U, cache: RemoveEmptyCache): U | null => {
     }
 
     if (isPlainObject(val)) {
-        return removeEmptyObject<U>(val as Record<string, unknown>, cache, removeEmptyValue);
+        return removeEmptyObject<U>(
+            val as Record<string, unknown>,
+            cache,
+            removeEmptyValue,
+        );
     }
 
     return val;
@@ -309,7 +321,11 @@ export const removeEmpty = <T>(value: T): T | null => {
 type DeepCloneCache = WeakMap<object, unknown>;
 
 // oxlint-disable-next-line max-statements
-const cloneArray = <U>(arr: unknown[], cache: DeepCloneCache, recurse: typeof cloneValue): U => {
+const cloneArray = <U>(
+    arr: unknown[],
+    cache: DeepCloneCache,
+    recurse: typeof cloneValue,
+): U => {
     if (cache.has(arr)) {
         return cache.get(arr) as U;
     }
@@ -387,7 +403,10 @@ export const deepClone = <T>(obj: T): T => {
  * parseJSON('invalid', {}) // {}
  * parseJSON('invalid') // null
  */
-export const parseJSON = <T = unknown>(json: string, fallback: T | null = null): T | null => {
+export const parseJSON = <T = unknown>(
+    json: string,
+    fallback: T | null = null,
+): T | null => {
     try {
         return JSON.parse(json) as T;
     } catch {

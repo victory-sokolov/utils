@@ -1,6 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { calculateExponentialBackoff, fetchJson, fetchText, parseRetryAfter } from '../src/http';
+import {
+    calculateExponentialBackoff,
+    fetchJson,
+    fetchText,
+    parseRetryAfter,
+} from '../src/http';
 
 afterEach(() => {
     vi.unstubAllGlobals();
@@ -29,7 +34,11 @@ describe('fetchJson and fetchText', () => {
 
         vi.stubGlobal(
             'fetch',
-            vi.fn().mockResolvedValue(new Response('error', { status: 429, statusText: 'Busy' })),
+            vi
+                .fn()
+                .mockResolvedValue(
+                    new Response('error', { status: 429, statusText: 'Busy' }),
+                ),
         );
         await expect(fetchText('https://example.com')).rejects.toThrow('HTTP 429: Busy');
         await expect(
@@ -54,9 +63,13 @@ describe('fetchJson and fetchText', () => {
                         if (signal?.aborted) {
                             reject(signal.reason);
                         } else {
-                            signal?.addEventListener('abort', () => reject(signal.reason), {
-                                once: true,
-                            });
+                            signal?.addEventListener(
+                                'abort',
+                                () => reject(signal.reason),
+                                {
+                                    once: true,
+                                },
+                            );
                         }
                     }),
             ),
@@ -66,9 +79,9 @@ describe('fetchJson and fetchText', () => {
         const pending = fetchText('https://example.com', { signal: controller.signal });
         controller.abort(reason);
         await expect(pending).rejects.toBe(reason);
-        await expect(fetchText('https://example.com', { signal: controller.signal })).rejects.toBe(
-            reason,
-        );
+        await expect(
+            fetchText('https://example.com', { signal: controller.signal }),
+        ).rejects.toBe(reason);
     });
 
     it('enforces timeout during response body consumption', async () => {
@@ -78,15 +91,21 @@ describe('fetchJson and fetchText', () => {
                 const body = new ReadableStream<Uint8Array>({
                     start(controller) {
                         const signal = options.signal;
-                        signal?.addEventListener('abort', () => controller.error(signal.reason), {
-                            once: true,
-                        });
+                        signal?.addEventListener(
+                            'abort',
+                            () => controller.error(signal.reason),
+                            {
+                                once: true,
+                            },
+                        );
                     },
                 });
                 return new Response(body);
             }),
         );
-        await expect(fetchText('https://example.com', { timeout: 10 })).rejects.toMatchObject({
+        await expect(
+            fetchText('https://example.com', { timeout: 10 }),
+        ).rejects.toMatchObject({
             name: 'AbortError',
         });
     });

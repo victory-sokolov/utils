@@ -1,5 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { getCountryFromISO, getFlagEmoji, getLocation, showPosition } from '../src/country';
+
+import {
+    getCountryFromISO,
+    getFlagEmoji,
+    getLocation,
+    showPosition,
+} from '../src/country';
 
 const createMockPosition = (): GeolocationPosition => ({
     coords: {

@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
 import { cache, lruCache, type LRUCacheAPI, withCache } from '../src/cache';
 
 describe('cache', () => {

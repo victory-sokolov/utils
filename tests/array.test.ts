@@ -255,7 +255,8 @@ describe('removeItemAtIndex', () => {
 describe('sort', () => {
     it('should sort an array using a custom sorting function', () => {
         const arr = [{ value: 3 }, { value: 1 }, { value: 2 }];
-        const customSort = (a: { value: number }, b: { value: number }) => a.value - b.value;
+        const customSort = (a: { value: number }, b: { value: number }) =>
+            a.value - b.value;
         const result = sort(arr, customSort);
         expect(result).toStrictEqual([{ value: 1 }, { value: 2 }, { value: 3 }]);
     });
@@ -278,7 +279,8 @@ describe('sort', () => {
     });
 
     it('should handle empty array when fSorting is provided', () => {
-        const customSort = (a: { value: number }, b: { value: number }) => a.value - b.value;
+        const customSort = (a: { value: number }, b: { value: number }) =>
+            a.value - b.value;
         const result = sort([], customSort);
         expect(result).toStrictEqual([]);
     });
@@ -523,7 +525,9 @@ describe('groupBy', () => {
     });
 
     it('should group by numeric key', () => {
-        expect(groupBy([1, 2, 3, 4, 5], n => (n % 2 === 0 ? 'even' : 'odd'))).toStrictEqual({
+        expect(
+            groupBy([1, 2, 3, 4, 5], n => (n % 2 === 0 ? 'even' : 'odd')),
+        ).toStrictEqual({
             odd: [1, 3, 5],
             even: [2, 4],
         });

@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { StatusCodes, ReasonPhrases, getStatusCode, getReasonPhrase } from '../src/http-status';
+
+import {
+    StatusCodes,
+    ReasonPhrases,
+    getStatusCode,
+    getReasonPhrase,
+} from '../src/http-status';
 
 describe('StatusCodes', () => {
     it('should have correct values for informational codes', () => {
@@ -103,7 +109,9 @@ describe('getReasonPhrase', () => {
 
 describe('StatusCodes and ReasonPhrases alignment', () => {
     it('should have matching entries for each status code', () => {
-        const statusCodeEntries = Object.entries(StatusCodes).filter(([key]) => isNaN(Number(key)));
+        const statusCodeEntries = Object.entries(StatusCodes).filter(([key]) =>
+            isNaN(Number(key)),
+        );
         const reasonPhraseEntries = Object.entries(ReasonPhrases);
 
         expect(statusCodeEntries.length).toBe(reasonPhraseEntries.length);

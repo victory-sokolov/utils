@@ -1,29 +1,29 @@
 import { Buffer } from 'node:buffer';
 import nodeCrypto from 'node:crypto';
 
-interface HashResult {
+type HashResult = {
     digest: string;
     hash: string;
     iterations: number;
     keyLen: number;
     salt: string;
-}
+};
 
-interface HashOptions {
+type HashOptions = {
     digest?: string;
     iterations?: number;
     keyLen?: number;
     str: string;
-}
+};
 
-interface ValidateHashOptions {
+type ValidateHashOptions = {
     digest: string;
     iterations: number;
     keyLen: number;
     password: string;
     savedHash: string;
     savedSalt: string;
-}
+};
 
 /**
  * Hash string
@@ -35,7 +35,9 @@ export const hashString = (options: HashOptions): HashResult => {
     const salt = nodeCrypto.randomBytes(128).toString('base64');
     // This public helper intentionally returns its hash synchronously.
     // oxlint-disable-next-line node/no-sync
-    const hash = nodeCrypto.pbkdf2Sync(str, salt, iterations, keyLen, digest).toString('hex');
+    const hash = nodeCrypto
+        .pbkdf2Sync(str, salt, iterations, keyLen, digest)
+        .toString('hex');
     return {
         digest,
         hash,
@@ -56,7 +58,9 @@ export const validateHash = (options: ValidateHashOptions): boolean => {
         savedHash ===
         // This public helper intentionally validates synchronously.
         // oxlint-disable-next-line node/no-sync
-        nodeCrypto.pbkdf2Sync(password, savedSalt, iterations, keyLen, digest).toString('hex')
+        nodeCrypto
+            .pbkdf2Sync(password, savedSalt, iterations, keyLen, digest)
+            .toString('hex')
     );
 };
 
@@ -75,7 +79,10 @@ const validateSecretKey = (secretKey: string): void => {
  * @param salt Random salt for key derivation
  * @returns Derived CryptoKey
  */
-const deriveKey = (secret: string, salt: Uint8Array): Promise<nodeCrypto.webcrypto.CryptoKey> => {
+const deriveKey = (
+    secret: string,
+    salt: Uint8Array,
+): Promise<nodeCrypto.webcrypto.CryptoKey> => {
     const { webcrypto } = nodeCrypto;
     const encoder = new TextEncoder();
     return Promise.resolve()
@@ -121,7 +128,9 @@ export const encryptData = (plainText: string, secretKey: string): Promise<strin
         return webcrypto.subtle
             .encrypt({ iv, name: 'AES-GCM' }, key, encoder.encode(plainText))
             .then(encrypted => {
-                const combined = new Uint8Array(SALT_LENGTH + IV_LENGTH + encrypted.byteLength);
+                const combined = new Uint8Array(
+                    SALT_LENGTH + IV_LENGTH + encrypted.byteLength,
+                );
                 combined.set(salt, 0);
                 combined.set(iv, SALT_LENGTH);
                 combined.set(new Uint8Array(encrypted), SALT_LENGTH + IV_LENGTH);
@@ -136,7 +145,10 @@ export const encryptData = (plainText: string, secretKey: string): Promise<strin
  * @param secretKey The secret key (must be the same as used during encryption).
  * @returns The decrypted plain text string.
  */
-export const decryptData = (encryptedData: string, secretKey: string): Promise<string> => {
+export const decryptData = (
+    encryptedData: string,
+    secretKey: string,
+): Promise<string> => {
     const { webcrypto } = nodeCrypto;
     const encoded = Buffer.from(encryptedData, 'base64');
     if (encoded.byteLength <= SALT_LENGTH + IV_LENGTH) {

@@ -9,7 +9,10 @@ import path from 'node:path';
  * @param initialList List of files
  * @returns List of the files from directory
  */
-export const readDirRecursive = (dir: string, initialList: string[] = []): Promise<string[]> => {
+export const readDirRecursive = (
+    dir: string,
+    initialList: string[] = [],
+): Promise<string[]> => {
     const exclude = new Set(['node_modules', '.venv', '.env']);
 
     return readdir(dir).then(files => {
@@ -89,7 +92,8 @@ export const writeJsonFile = async (
     pretty = true,
 ): Promise<void> => {
     const content = JSON.stringify(data, null, Number(pretty) * 2);
-    if (typeof content !== 'string') throw new TypeError('Value is not JSON serializable');
+    if (typeof content !== 'string')
+        throw new TypeError('Value is not JSON serializable');
     await atomicWriteFile(filePath, content);
 };
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import {
     addTrailingSlash,
     buildQueryString,
@@ -93,19 +94,23 @@ describe('removeQueryParam', () => {
     });
 
     it('should handle URL without query string', () => {
-        expect(removeQueryParam('https://example.com', 'foo')).toBe('https://example.com');
+        expect(removeQueryParam('https://example.com', 'foo')).toBe(
+            'https://example.com',
+        );
     });
 
     it('preserves fragments and query values containing question marks', () => {
-        expect(removeQueryParam('https://example.com/?foo=1&next=/a?b=c#section', 'foo')).toBe(
-            'https://example.com/?next=%2Fa%3Fb%3Dc#section',
-        );
+        expect(
+            removeQueryParam('https://example.com/?foo=1&next=/a?b=c#section', 'foo'),
+        ).toBe('https://example.com/?next=%2Fa%3Fb%3Dc#section');
     });
 });
 
 describe('getUrlDomain', () => {
     it('should extract domain from URL', () => {
-        expect(getUrlDomain('https://www.example.com/path?foo=bar')).toBe('www.example.com');
+        expect(getUrlDomain('https://www.example.com/path?foo=bar')).toBe(
+            'www.example.com',
+        );
     });
 
     it('should return empty string for invalid URL', () => {
@@ -133,9 +138,9 @@ describe('joinUrl', () => {
 
 describe('removeTrackingParams', () => {
     it('removes tracking parameters and preserves other query parameters and fragments', () => {
-        expect(removeTrackingParams('https://example.com/?utm_source=x&gclid=y&id=1#h')).toBe(
-            'https://example.com/?id=1#h',
-        );
+        expect(
+            removeTrackingParams('https://example.com/?utm_source=x&gclid=y&id=1#h'),
+        ).toBe('https://example.com/?id=1#h');
     });
 });
 

@@ -21,7 +21,8 @@ const reHasEscapedHtml = new RegExp(reEscapedHtml.source);
  * @param text Text with HTML tags
  * @returns Text with HTML tags removed
  */
-export const removeHtmlTags = (text: string): string => text.replaceAll(/<(?:.|\\n)*?>/g, '');
+export const removeHtmlTags = (text: string): string =>
+    text.replaceAll(/<(?:.|\\n)*?>/g, '');
 
 /**
  * Remove inline css styles
@@ -38,7 +39,10 @@ export const removeInlineStyles = (text: string): string =>
  */
 export const escape = (str: string): string => {
     if (str && reHasUnescapedHtml.test(str)) {
-        return str.replaceAll(reUnescapedHtml, chr => htmlEscapes[chr as keyof typeof htmlEscapes]);
+        return str.replaceAll(
+            reUnescapedHtml,
+            chr => htmlEscapes[chr as keyof typeof htmlEscapes],
+        );
     }
     return str || '';
 };

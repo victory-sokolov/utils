@@ -1,5 +1,5 @@
-import type { Collection, IndexCallback, Maybe } from './types';
 import { hasProperty, isString } from './is';
+import type { Collection, IndexCallback, Maybe } from './types';
 
 /**
  * Flatten nested array into 1 dimensional array
@@ -95,7 +95,9 @@ export const shuffleArray = <T>(arr: Collection<T>): Collection<T> =>
  * @param array - Array of objects to sort
  * @returns Sorted array of objects
  */
-export const sortAsc = <T extends { key: string | number }>(array: readonly T[]): readonly T[] =>
+export const sortAsc = <T extends { key: string | number }>(
+    array: readonly T[],
+): readonly T[] =>
     [...array].toSorted((first, second) => {
         if (first.key < second.key) {
             return -1;
@@ -296,8 +298,14 @@ export const replaceItemAtIndex = <T>(
  * @param arr - The array to remove from
  * @returns New array with the item removed
  */
-export const removeItemAtIndex = <T>(index: number | IndexCallback<T>, arr?: Maybe<T[]>): T[] =>
-    modifyAtIndex(index, arr, (array, idx) => [...array.slice(0, idx), ...array.slice(idx + 1)]);
+export const removeItemAtIndex = <T>(
+    index: number | IndexCallback<T>,
+    arr?: Maybe<T[]>,
+): T[] =>
+    modifyAtIndex(index, arr, (array, idx) => [
+        ...array.slice(0, idx),
+        ...array.slice(idx + 1),
+    ]);
 
 /**
  * Find median value of an array

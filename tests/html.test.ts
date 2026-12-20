@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { escape, removeHtmlTags, removeInlineStyles, unescape } from '../src/html';
 
 describe('removeHtmlTags', () => {
@@ -15,7 +16,8 @@ describe('removeHtmlTags', () => {
 
 describe('removeInlineStyles', () => {
     it('should remove inline style attributes', () => {
-        const html = '<p style="color: red;">Hello</p><div style="font-size: 16px;">World</div>';
+        const html =
+            '<p style="color: red;">Hello</p><div style="font-size: 16px;">World</div>';
         const expected = '<p>Hello</p><div>World</div>';
         expect(removeInlineStyles(html)).toBe(expected);
     });

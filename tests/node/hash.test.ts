@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { hashString, validateHash } from '../../src/node/cryptography';
 
 describe('hashString and validateHash', () => {

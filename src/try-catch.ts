@@ -3,20 +3,20 @@
  *
  * @template T - The type of the successful data
  */
-export interface Success<T> {
+export type Success<T> = {
     data: T;
     error: null;
-}
+};
 
 /**
  * Failure variant of Result containing error and no data.
  *
  * @template E - The type of the error
  */
-export interface Failure<E> {
+export type Failure<E> = {
     data: null;
     error: E;
-}
+};
 
 /**
  * Result type representing either a success with data or a failure with error.
@@ -54,10 +54,10 @@ export type Result<T, E = ErrorWithStatus> = Success<T> | Failure<E>;
  * }
  * ```
  */
-export interface ErrorWithStatus extends Error {
+export type ErrorWithStatus = {
     /** HTTP status code associated with the error (e.g., 400, 404, 500) */
     status?: number;
-}
+} & Error;
 
 /**
  * Constructor signature for custom error classes used with tryCatch.
@@ -84,7 +84,7 @@ export type ErrorConstructor<E extends Error> = new (
  * { ErrorClass: ApiError, defaultStatus: 500 }
  * ```
  */
-export interface TryCatchOptions<E extends Error = ErrorWithStatus> {
+export type TryCatchOptions<E extends Error = ErrorWithStatus> = {
     /**
      * Default HTTP status code to use when caught error has no status property.
      *
@@ -98,7 +98,7 @@ export interface TryCatchOptions<E extends Error = ErrorWithStatus> {
      * @default Error
      */
     ErrorClass?: ErrorConstructor<E>;
-}
+};
 
 /**
  * Type guard that checks if a Result is a Success.
@@ -106,8 +106,9 @@ export interface TryCatchOptions<E extends Error = ErrorWithStatus> {
  * @param result - The Result to check
  * @returns True if the result is a Success, with proper type narrowing
  */
-export const isSuccess = <T, E extends Error>(result: Result<T, E>): result is Success<T> =>
-    result.error === null;
+export const isSuccess = <T, E extends Error>(
+    result: Result<T, E>,
+): result is Success<T> => result.error === null;
 
 /**
  * Type guard that checks if a Result is a Failure.
@@ -115,14 +116,15 @@ export const isSuccess = <T, E extends Error>(result: Result<T, E>): result is S
  * @param result - The Result to check
  * @returns True if the result is a Failure, with proper type narrowing
  */
-export const isFailure = <T, E extends Error>(result: Result<T, E>): result is Failure<E> =>
-    result.error !== null;
+export const isFailure = <T, E extends Error>(
+    result: Result<T, E>,
+): result is Failure<E> => result.error !== null;
 
-interface ExtractedErrorInfo {
+type ExtractedErrorInfo = {
     cause: Error | null;
     message: string;
     status: number;
-}
+};
 
 const extractMessage = (error: unknown): string => {
     if (error instanceof Error) {
@@ -157,12 +159,15 @@ const extractErrorInfo = (error: unknown, defaultStatus: number): ExtractedError
     status: extractStatus(error, defaultStatus),
 });
 
-interface ErrorParams {
+type ErrorParams = {
     cause: Error | null;
     status: number;
-}
+};
 
-const createErrorResult = <E extends Error>(error: E, params: ErrorParams): Failure<E> => {
+const createErrorResult = <E extends Error>(
+    error: E,
+    params: ErrorParams,
+): Failure<E> => {
     Object.assign(error, params);
     return { data: null, error };
 };
@@ -176,11 +181,11 @@ const buildError = <E extends Error>(
     return createErrorResult(newError, params);
 };
 
-interface HandleErrorConfig<E extends Error> {
+type HandleErrorConfig<E extends Error> = {
     defaultStatus: number;
     ErrorClass: ErrorConstructor<E>;
     options: TryCatchOptions<E>;
-}
+};
 
 const handleCaughtError = <E extends Error>(
     error: unknown,

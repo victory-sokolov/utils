@@ -4,7 +4,10 @@ import { parseNdjson, parseNdjsonLine } from '../src/ndjson';
 
 describe('parseNdjsonLine', () => {
     it('parses JSON and retains its line number', () => {
-        expect(parseNdjsonLine(' {"a":2} ', 4)).toEqual({ value: { a: 2 }, lineNumber: 4 });
+        expect(parseNdjsonLine(' {"a":2} ', 4)).toEqual({
+            value: { a: 2 },
+            lineNumber: 4,
+        });
     });
 
     it('ignores blank lines', () => {

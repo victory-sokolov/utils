@@ -1,7 +1,7 @@
-interface ImageDimension {
+type ImageDimension = {
     width: number;
     height: number;
-}
+};
 
 /**
  * Get image dimension from dataUrl string
@@ -19,7 +19,8 @@ export const getImageDimensions = (dataUrl: string): Promise<ImageDimension> => 
  * @param imageData Imagedata as a string
  * @returns encoded image data for image tag
  */
-export const setBase64Img = (imageData: string): string => `data:image/png;base64,${imageData}`;
+export const setBase64Img = (imageData: string): string =>
+    `data:image/png;base64,${imageData}`;
 
 /**
  * Convert file to base64 encoded format

@@ -23,14 +23,17 @@ const waitForVideoMetadata = (video: HTMLVideoElement): Promise<void> =>
             once: true,
             signal: controller.signal,
         });
-        video.addEventListener('error', onError, { once: true, signal: controller.signal });
+        video.addEventListener('error', onError, {
+            once: true,
+            signal: controller.signal,
+        });
     });
 
-interface VideoConstraint {
+type VideoConstraint = {
     facingMode?: CameraEnvironment;
     height: { exact?: number; ideal?: number };
     width: { exact?: number; ideal?: number };
-}
+};
 
 /**
  * Detect which camera environment is used
@@ -73,7 +76,10 @@ export const getVideoConstraint = (): VideoConstraint => {
  * @param isStreaming Is camera streaming
  * @param video HTMLVideoElement
  */
-export const startCamera = (isStreaming: boolean, video: HTMLVideoElement): Promise<void> => {
+export const startCamera = (
+    isStreaming: boolean,
+    video: HTMLVideoElement,
+): Promise<void> => {
     const constraint = getVideoConstraint();
     if (isStreaming) {
         return Promise.resolve();
@@ -91,7 +97,11 @@ export const startCamera = (isStreaming: boolean, video: HTMLVideoElement): Prom
             })
             .catch((error: unknown) => {
                 const stream = video.srcObject;
-                if (stream && 'getTracks' in stream && typeof stream.getTracks === 'function') {
+                if (
+                    stream &&
+                    'getTracks' in stream &&
+                    typeof stream.getTracks === 'function'
+                ) {
                     for (const track of stream.getTracks()) track.stop();
                     video.srcObject = null;
                 }

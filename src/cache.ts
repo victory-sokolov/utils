@@ -1,16 +1,16 @@
 import type { Maybe } from './types';
 
-interface CacheAPI<T = unknown> {
+type CacheAPI<T = unknown> = {
     clear: () => void;
     get: (key: string) => Maybe<T>;
     has: (key: string) => boolean;
     remove: (key: string) => void;
     set: (key: string, value: T) => void;
     readonly size: number;
-}
+};
 
 /** LRU cache API with TTL support */
-export interface LRUCacheAPI<T = unknown> extends CacheAPI<T> {
+export type LRUCacheAPI<T = unknown> = {
     /** Get a value, returning null if expired or not found */
     get: (key: string) => Maybe<T>;
     /** Set a value with automatic expiration based on TTL */
@@ -23,12 +23,12 @@ export interface LRUCacheAPI<T = unknown> extends CacheAPI<T> {
     clear: () => void;
     /** Current number of entries */
     readonly size: number;
-}
+} & CacheAPI<T>;
 
-interface CacheEntry<T> {
+type CacheEntry<T> = {
     expiresAt: number;
     value: T;
-}
+};
 
 /**
  * Creates a simple cache without eviction or expiration.

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { getCmdArgs } from '../../src/node/utils';
 
 describe('getCmdArgs', () => {
