@@ -38,8 +38,8 @@ describe('pipe', () => {
                 10,
                 addTwo as AnyFunc,
                 multiplyByThree as AnyFunc,
-                subtractFive as AnyFunc
-            )
+                subtractFive as AnyFunc,
+            ),
         ).toBe(31);
     });
 });

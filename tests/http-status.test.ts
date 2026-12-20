@@ -4,7 +4,7 @@ import {
     StatusCodes,
     ReasonPhrases,
     getStatusCode,
-    getReasonPhrase
+    getReasonPhrase,
 } from '../src/http-status';
 
 describe('StatusCodes', () => {
@@ -110,7 +110,7 @@ describe('getReasonPhrase', () => {
 describe('StatusCodes and ReasonPhrases alignment', () => {
     it('should have matching entries for each status code', () => {
         const statusCodeEntries = Object.entries(StatusCodes).filter(([key]) =>
-            isNaN(Number(key))
+            isNaN(Number(key)),
         );
         const reasonPhraseEntries = Object.entries(ReasonPhrases);
 
@@ -118,7 +118,7 @@ describe('StatusCodes and ReasonPhrases alignment', () => {
 
         statusCodeEntries.forEach(([key, value]) => {
             const reasonPhrase = reasonPhraseEntries.find(
-                ([, rv]) => rv === (ReasonPhrases as any)[key]
+                ([, rv]) => rv === (ReasonPhrases as any)[key],
             );
             expect(reasonPhrase).toBeDefined();
         });

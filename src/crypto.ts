@@ -12,7 +12,7 @@ export const nanoid = (size = 21): string => {
     const cryptoObj = (globalThis as any).crypto?.webcrypto || (globalThis as any).crypto;
     if (!cryptoObj || typeof cryptoObj.getRandomValues !== 'function') {
         throw new Error(
-            'Web Crypto `getRandomValues` is not available in this environment'
+            'Web Crypto `getRandomValues` is not available in this environment',
         );
     }
 

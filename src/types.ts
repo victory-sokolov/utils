@@ -27,7 +27,7 @@ export type ElementOf<T> = T extends (infer E)[] ? E : never;
  */
 export type RecordObject<
     Keys extends string | number | symbol = string,
-    Value = unknown
+    Value = unknown,
 > = Record<Keys, Value>;
 
 /**

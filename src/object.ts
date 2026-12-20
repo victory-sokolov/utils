@@ -97,7 +97,7 @@ export const flattenObject = (obj: RecordObject): RecordObject => {
 export function filterFalsyFromObject<T extends RecordObject>(obj: T): T;
 export function filterFalsyFromObject<T extends RecordObject>(arr: T[]): T[];
 export function filterFalsyFromObject<T extends RecordObject | RecordObject[]>(
-    objOrArray: T
+    objOrArray: T,
 ): T {
     const filterObject = <U extends RecordObject>(obj: U): U => {
         const result = {} as U;
@@ -145,7 +145,7 @@ const processObject = (obj: RecordObject, result: RecordObject): void => {
 
 export const unionWithExclusion = (
     left: RecordObject,
-    right: RecordObject
+    right: RecordObject,
 ): RecordObject => {
     const result: RecordObject = {};
     processObject(left, result);
@@ -178,7 +178,7 @@ export const flip = (data: RecordObject): RecordObject =>
  * @returns Filtered object
  */
 export const uniqueObject = (data: RecordObject[], key: string): RecordObject[] => [
-    ...new Map(data.map((item) => [item[key], item])).values()
+    ...new Map(data.map((item) => [item[key], item])).values(),
 ];
 
 /**
@@ -187,7 +187,7 @@ export const uniqueObject = (data: RecordObject[], key: string): RecordObject[] 
  * @category Object
  */
 export const objectKeys = <T extends object>(
-    obj: T
+    obj: T,
 ): `${keyof T & (string | number | boolean | null | undefined)}`[] =>
     Object.keys(obj) as `${keyof T & (string | number | boolean | null | undefined)}`[];
 
@@ -208,7 +208,7 @@ export const objectEntries = <T extends object>(obj: T): [keyof T, T[keyof T]][]
  * @returns Unique array of objects
  */
 export const getUniqueByKey = <T>(arr: T[], key: keyof T): T[] => [
-    ...new Map(arr.map((item) => [item[key], item])).values()
+    ...new Map(arr.map((item) => [item[key], item])).values(),
 ];
 
 /**
@@ -222,7 +222,7 @@ export const getUniqueByKey = <T>(arr: T[], key: keyof T): T[] => [
  */
 export const omitBy = <T extends Record<string, unknown>, K extends keyof T & string>(
     obj: T,
-    predicate: (value: T[K], key: K) => boolean
+    predicate: (value: T[K], key: K) => boolean,
 ): Partial<T> => {
     const result: Partial<T> = {};
     for (const [key, value] of Object.entries(obj) as [K, T[K]][]) {
@@ -239,7 +239,7 @@ type RemoveEmptyCache = WeakMap<object, unknown>;
 const removeEmptyArray = <U>(
     arr: unknown[],
     cache: RemoveEmptyCache,
-    recurse: typeof removeEmptyValue
+    recurse: typeof removeEmptyValue,
 ): U | null => {
     if (cache.has(arr)) {
         return cache.get(arr) as U | null;
@@ -264,7 +264,7 @@ const removeEmptyArray = <U>(
 const removeEmptyObject = <U>(
     obj: Record<string, unknown>,
     cache: RemoveEmptyCache,
-    recurse: typeof removeEmptyValue
+    recurse: typeof removeEmptyValue,
 ): U | null => {
     if (cache.has(obj)) {
         return cache.get(obj) as U | null;
@@ -298,7 +298,7 @@ const removeEmptyValue = <U>(val: U, cache: RemoveEmptyCache): U | null => {
         return removeEmptyObject<U>(
             val as Record<string, unknown>,
             cache,
-            removeEmptyValue
+            removeEmptyValue,
         );
     }
 
@@ -324,7 +324,7 @@ type DeepCloneCache = WeakMap<object, unknown>;
 const cloneArray = <U>(
     arr: unknown[],
     cache: DeepCloneCache,
-    recurse: typeof cloneValue
+    recurse: typeof cloneValue,
 ): U => {
     if (cache.has(arr)) {
         return cache.get(arr) as U;
@@ -343,7 +343,7 @@ const cloneArray = <U>(
 const cloneObject = <U>(
     obj: Record<string, unknown>,
     cache: DeepCloneCache,
-    recurse: typeof cloneValue
+    recurse: typeof cloneValue,
 ): U => {
     if (cache.has(obj)) {
         return cache.get(obj) as U;
@@ -405,7 +405,7 @@ export const deepClone = <T>(obj: T): T => {
  */
 export const parseJSON = <T = unknown>(
     json: string,
-    fallback: T | null = null
+    fallback: T | null = null,
 ): T | null => {
     try {
         return JSON.parse(json) as T;

@@ -65,7 +65,7 @@ describe('escape HTML entities', () => {
     it('should escape all relevant HTML characters', () => {
         expect(escape('<>"\'')).toBe('&lt;&gt;&quot;&#39;');
         expect(escape('String with <tag>, "quote", & ampersand, \'apostrophe\'')).toBe(
-            'String with &lt;tag&gt;, &quot;quote&quot;, &amp; ampersand, &#39;apostrophe&#39;'
+            'String with &lt;tag&gt;, &quot;quote&quot;, &amp; ampersand, &#39;apostrophe&#39;',
         );
     });
 });
@@ -92,8 +92,8 @@ describe('unescape HTML entities', () => {
         expect(unescape('&lt;&gt;&quot;&#39;&amp;')).toBe('<>"\'&');
         expect(
             unescape(
-                'String with &lt;tag&gt;, &quot;quote&quot;, &amp;ampersand, &#39;apostrophe&#39;'
-            )
+                'String with &lt;tag&gt;, &quot;quote&quot;, &amp;ampersand, &#39;apostrophe&#39;',
+            ),
         ).toBe('String with <tag>, "quote", &ampersand, \'apostrophe\'');
     });
 

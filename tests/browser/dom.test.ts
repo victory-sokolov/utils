@@ -6,7 +6,7 @@ import {
     insertBefore,
     prepend,
     removeClass,
-    style
+    style,
 } from '../../src/browser/dom';
 
 describe('dOM helpers', () => {

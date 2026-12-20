@@ -11,7 +11,7 @@ export type FetchResult<T> = {
 const fetchBody = async <T>(
     url: string,
     options: FetchOptions,
-    readBody: (response: Response) => Promise<T>
+    readBody: (response: Response) => Promise<T>,
 ): Promise<T> => {
     const { timeout = 30_000, formatHttpError, signal } = options;
     const controller = new AbortController();
@@ -33,7 +33,7 @@ const fetchBody = async <T>(
         if (!response.ok) {
             throw new Error(
                 formatHttpError?.(response) ??
-                    `HTTP ${response.status}: ${response.statusText}`
+                    `HTTP ${response.status}: ${response.statusText}`,
             );
         }
         return await readBody(response);
@@ -46,7 +46,7 @@ const fetchBody = async <T>(
 /** Fetch a successful JSON response with a timeout covering headers and body. */
 export const fetchJson = <T>(
     url: string,
-    options: FetchOptions = {}
+    options: FetchOptions = {},
 ): Promise<FetchResult<T>> =>
     fetchBody(url, options, async (response) => {
         const data = (await response.json()) as T;
@@ -61,7 +61,7 @@ export const fetchText = (url: string, options: FetchOptions = {}): Promise<stri
 export const calculateExponentialBackoff = (
     attempt: number,
     baseDelayMs: number,
-    maxDelayMs: number
+    maxDelayMs: number,
 ): number => Math.min(baseDelayMs * 2 ** attempt, maxDelayMs);
 
 const delaySecondsPattern = /^(?:\d+(?:\.\d*)?|\.\d+)$/;
@@ -73,7 +73,7 @@ const httpDatePattern = /^[a-z]{3}, \d{2} [a-z]{3} \d{4} \d{2}:\d{2}:\d{2} GMT$/
  */
 export const parseRetryAfter = (
     value: string | null | undefined,
-    now = Date.now()
+    now = Date.now(),
 ): number | undefined => {
     const header = value?.trim();
     if (!header) {

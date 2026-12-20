@@ -21,7 +21,7 @@ type ParametersOf<F extends AnyFunc> = F extends (...args: infer P) => unknown
 
 type LastFnReturnType<F extends AnyFunc[], Else = never> = F extends [
     ...never[],
-    (...arg: never) => infer R
+    (...arg: never) => infer R,
 ]
     ? R
     : Else;
@@ -83,7 +83,7 @@ export function pipe<FirstFn extends AnyFunc, F extends AnyFunc[]>(
 ): unknown {
     if (typeof argOrFirstFn === 'function') {
         const allFns = [firstFnOrSecondFn, ...fns].filter(
-            (fn): fn is AnyFunc => typeof fn === 'function'
+            (fn): fn is AnyFunc => typeof fn === 'function',
         );
         let result = (argOrFirstFn as AnyFunc)();
         for (const fn of allFns) {

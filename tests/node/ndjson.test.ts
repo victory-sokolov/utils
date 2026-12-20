@@ -26,7 +26,7 @@ describe('streamNdjson', () => {
         }
         expect(rows).toEqual([
             { lineNumber: 1, value: 1 },
-            { lineNumber: 4, value: 2 }
+            { lineNumber: 4, value: 2 },
         ]);
     });
 
@@ -35,7 +35,7 @@ describe('streamNdjson', () => {
         await writeFile(file, 'invalid');
         await expect(streamNdjson(file).next()).rejects.toThrow('Line 1');
         await expect(streamNdjson(path.join(dir, 'missing')).next()).rejects.toThrow(
-            'ENOENT'
+            'ENOENT',
         );
     });
 
@@ -49,7 +49,7 @@ describe('streamNdjson', () => {
         }
         expect(rows).toEqual([
             { lineNumber: 1, value },
-            { lineNumber: 3, value }
+            { lineNumber: 3, value },
         ]);
     });
 });

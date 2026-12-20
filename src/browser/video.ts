@@ -21,11 +21,11 @@ const waitForVideoMetadata = (video: HTMLVideoElement): Promise<void> =>
         };
         video.addEventListener('loadedmetadata', onLoaded, {
             once: true,
-            signal: controller.signal
+            signal: controller.signal,
         });
         video.addEventListener('error', onError, {
             once: true,
-            signal: controller.signal
+            signal: controller.signal,
         });
     });
 
@@ -53,12 +53,12 @@ export const cameraEnvironment = (): CameraEnvironment => {
 export const getVideoConstraint = (): VideoConstraint => {
     const resolutions = {
         qvga: { height: { exact: 240 }, width: { exact: 320 } },
-        vga: { height: { exact: 480 }, width: { exact: 640 } }
+        vga: { height: { exact: 480 }, width: { exact: 640 } },
     } as const;
     let videoConstraint: VideoConstraint = {
         facingMode: cameraEnvironment(),
         height: { ideal: window.screen.height },
-        width: { ideal: window.screen.width }
+        width: { ideal: window.screen.width },
     };
 
     if (!isMobileDevice()) {
@@ -78,7 +78,7 @@ export const getVideoConstraint = (): VideoConstraint => {
  */
 export const startCamera = (
     isStreaming: boolean,
-    video: HTMLVideoElement
+    video: HTMLVideoElement,
 ): Promise<void> => {
     const constraint = getVideoConstraint();
     if (isStreaming) {
@@ -89,7 +89,7 @@ export const startCamera = (
         return navigator.mediaDevices
             .getUserMedia({
                 audio: false,
-                video: constraint
+                video: constraint,
             })
             .then((stream) => {
                 video.srcObject = stream;

@@ -4,7 +4,7 @@ import {
     calculateExponentialBackoff,
     fetchJson,
     fetchText,
-    parseRetryAfter
+    parseRetryAfter,
 } from '../src/http';
 
 afterEach(() => {
@@ -19,12 +19,12 @@ describe('fetchJson and fetchText', () => {
         const result = await fetchJson<{ ok: boolean }>('https://example.com', {
             method: 'POST',
             body: '{}',
-            headers: { 'Content-Type': 'application/json' }
+            headers: { 'Content-Type': 'application/json' },
         });
         expect(result).toEqual({ data: { ok: true }, response });
         expect(fetchMock).toHaveBeenCalledWith(
             'https://example.com',
-            expect.objectContaining({ method: 'POST', body: '{}' })
+            expect.objectContaining({ method: 'POST', body: '{}' }),
         );
     });
 
@@ -37,14 +37,14 @@ describe('fetchJson and fetchText', () => {
             vi
                 .fn()
                 .mockResolvedValue(
-                    new Response('error', { status: 429, statusText: 'Busy' })
-                )
+                    new Response('error', { status: 429, statusText: 'Busy' }),
+                ),
         );
         await expect(fetchText('https://example.com')).rejects.toThrow('HTTP 429: Busy');
         await expect(
             fetchJson('https://example.com', {
-                formatHttpError: (result) => 'Retry ' + result.status
-            })
+                formatHttpError: (result) => 'Retry ' + result.status,
+            }),
         ).rejects.toThrow('Retry 429');
     });
 
@@ -67,12 +67,12 @@ describe('fetchJson and fetchText', () => {
                                 'abort',
                                 () => reject(signal.reason),
                                 {
-                                    once: true
-                                }
+                                    once: true,
+                                },
                             );
                         }
-                    })
-            )
+                    }),
+            ),
         );
         const controller = new AbortController();
         const reason = new Error('cancelled');
@@ -80,7 +80,7 @@ describe('fetchJson and fetchText', () => {
         controller.abort(reason);
         await expect(pending).rejects.toBe(reason);
         await expect(
-            fetchText('https://example.com', { signal: controller.signal })
+            fetchText('https://example.com', { signal: controller.signal }),
         ).rejects.toBe(reason);
     });
 
@@ -95,18 +95,18 @@ describe('fetchJson and fetchText', () => {
                             'abort',
                             () => controller.error(signal.reason),
                             {
-                                once: true
-                            }
+                                once: true,
+                            },
                         );
-                    }
+                    },
                 });
                 return new Response(body);
-            })
+            }),
         );
         await expect(
-            fetchText('https://example.com', { timeout: 10 })
+            fetchText('https://example.com', { timeout: 10 }),
         ).rejects.toMatchObject({
-            name: 'AbortError'
+            name: 'AbortError',
         });
     });
 });
@@ -140,7 +140,7 @@ describe('parseRetryAfter', () => {
         '-1',
         'invalid',
         '3 seconds',
-        'Fri, 03 Dec 2026 10:00:02 GMT'
+        'Fri, 03 Dec 2026 10:00:02 GMT',
     ])('rejects invalid Retry-After value %s', (value) => {
         expect(parseRetryAfter(value, now)).toBeUndefined();
     });

@@ -67,7 +67,7 @@ export type ErrorWithStatus = {
 export type ErrorConstructor<E extends Error> = new (
     message: string,
     status?: number,
-    cause?: unknown
+    cause?: unknown,
 ) => E;
 
 /**
@@ -107,7 +107,7 @@ export type TryCatchOptions<E extends Error = ErrorWithStatus> = {
  * @returns True if the result is a Success, with proper type narrowing
  */
 export const isSuccess = <T, E extends Error>(
-    result: Result<T, E>
+    result: Result<T, E>,
 ): result is Success<T> => result.error === null;
 
 /**
@@ -117,7 +117,7 @@ export const isSuccess = <T, E extends Error>(
  * @returns True if the result is a Failure, with proper type narrowing
  */
 export const isFailure = <T, E extends Error>(
-    result: Result<T, E>
+    result: Result<T, E>,
 ): result is Failure<E> => result.error !== null;
 
 type ExtractedErrorInfo = {
@@ -156,7 +156,7 @@ const extractStatus = (error: unknown, defaultStatus: number): number => {
 const extractErrorInfo = (error: unknown, defaultStatus: number): ExtractedErrorInfo => ({
     cause: extractCause(error),
     message: extractMessage(error),
-    status: extractStatus(error, defaultStatus)
+    status: extractStatus(error, defaultStatus),
 });
 
 type ErrorParams = {
@@ -166,7 +166,7 @@ type ErrorParams = {
 
 const createErrorResult = <E extends Error>(
     error: E,
-    params: ErrorParams
+    params: ErrorParams,
 ): Failure<E> => {
     Object.assign(error, params);
     return { data: null, error };
@@ -175,7 +175,7 @@ const createErrorResult = <E extends Error>(
 const buildError = <E extends Error>(
     ErrorClass: ErrorConstructor<E>,
     message: string,
-    params: ErrorParams
+    params: ErrorParams,
 ): Failure<E> => {
     const newError = new ErrorClass(message, params.status, params.cause);
     return createErrorResult(newError, params);
@@ -189,7 +189,7 @@ type HandleErrorConfig<E extends Error> = {
 
 const handleCaughtError = <E extends Error>(
     error: unknown,
-    config: HandleErrorConfig<E>
+    config: HandleErrorConfig<E>,
 ): Failure<E> => {
     const { message, cause, status } = extractErrorInfo(error, config.defaultStatus);
     const params: ErrorParams = { cause, status };
@@ -267,16 +267,16 @@ const handleCaughtError = <E extends Error>(
  */
 export function tryCatch<T, E extends Error = ErrorWithStatus>(
     fnOrPromise: (() => Promise<T>) | Promise<T>,
-    options?: TryCatchOptions<E>
+    options?: TryCatchOptions<E>,
 ): Promise<Result<T, E>>;
 export function tryCatch<T, E extends Error = ErrorWithStatus>(
     fn: () => T,
-    options?: TryCatchOptions<E>
+    options?: TryCatchOptions<E>,
 ): Result<T, E>;
 // oxlint-disable-next-line max-statements
 export function tryCatch<T, E extends Error = ErrorWithStatus>(
     fnOrPromise: (() => T) | Promise<T>,
-    options: TryCatchOptions<E> = {}
+    options: TryCatchOptions<E> = {},
 ): Result<T, E> | Promise<Result<T, E>> {
     const ErrorClass = (options.ErrorClass ?? (Error as unknown)) as ErrorConstructor<E>;
     const defaultStatus = options.defaultStatus ?? 500;

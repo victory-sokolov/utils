@@ -24,7 +24,7 @@ const escapeField = (value: unknown): string => {
  */
 export const toCsv = <T extends object>(
     rows: readonly T[],
-    columns?: readonly (keyof T)[]
+    columns?: readonly (keyof T)[],
 ): string => {
     const keys = columns ?? (Object.keys(rows[0] ?? {}) as (keyof T)[]);
     const headers = keys.map((key) => escapeField(String(key))).join(',');

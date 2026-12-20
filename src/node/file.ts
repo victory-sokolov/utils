@@ -11,7 +11,7 @@ import path from 'node:path';
  */
 export const readDirRecursive = (
     dir: string,
-    initialList: string[] = []
+    initialList: string[] = [],
 ): Promise<string[]> => {
     const exclude = new Set(['node_modules', '.venv', '.env']);
 
@@ -26,8 +26,8 @@ export const readDirRecursive = (
                         return readDirRecursive(filePath, []);
                     }
                     return [filePath];
-                })
-            )
+                }),
+            ),
         ).then((results) => {
             const allFiles = results.flat();
             return [...initialList, ...allFiles];
@@ -65,11 +65,11 @@ export const readJsonFile = async (filePath: string): Promise<unknown> =>
 /** Write via a uniquely named temporary sibling and atomically rename it. */
 export const atomicWriteFile = async (
     filePath: string,
-    data: string | Uint8Array
+    data: string | Uint8Array,
 ): Promise<void> => {
     const temp = path.join(
         path.dirname(filePath),
-        `.${path.basename(filePath)}.${randomUUID()}.tmp`
+        `.${path.basename(filePath)}.${randomUUID()}.tmp`,
     );
     const handle = await open(temp, 'wx', 0o600);
     try {
@@ -89,7 +89,7 @@ export const atomicWriteFile = async (
 export const writeJsonFile = async (
     filePath: string,
     data: unknown,
-    pretty = true
+    pretty = true,
 ): Promise<void> => {
     const content = JSON.stringify(data, null, Number(pretty) * 2);
     if (typeof content !== 'string')

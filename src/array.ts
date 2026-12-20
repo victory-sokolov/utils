@@ -96,7 +96,7 @@ export const shuffleArray = <T>(arr: Collection<T>): Collection<T> =>
  * @returns Sorted array of objects
  */
 export const sortAsc = <T extends { key: string | number }>(
-    array: readonly T[]
+    array: readonly T[],
 ): readonly T[] =>
     [...array].toSorted((first, second) => {
         if (first.key < second.key) {
@@ -125,7 +125,7 @@ const fSort = (firstValue: number, secondValue: number): number => {
  */
 export const sort = <T extends Record<string, unknown>>(
     arr: T[],
-    fSorting?: (first: T, second: T) => number
+    fSorting?: (first: T, second: T) => number,
 ): T[] => {
     const copyArray = [...arr];
     const fn =
@@ -148,7 +148,7 @@ export const sort = <T extends Record<string, unknown>>(
 export const sortBy = <T extends Record<string, unknown>>(
     arr: T[] = [],
     order = 1,
-    key = ''
+    key = '',
 ): T[] => {
     if (!isString(key) || arr.length === 0 || !hasProperty(arr[0], key)) {
         return arr;
@@ -217,7 +217,7 @@ const resolveIndex = <T>(index: number | IndexCallback<T>, arr: T[]): number => 
 const getValidIndex = <T>(
     index: number | IndexCallback<T>,
     arr: Maybe<T[]>,
-    allowEnd = false
+    allowEnd = false,
 ): number => {
     if (!arr) {
         return -1;
@@ -240,7 +240,7 @@ const getValidIndex = <T>(
 const modifyAtIndex = <T>(
     index: number | IndexCallback<T>,
     arr: Maybe<T[]>,
-    modifier: (arr: T[], indexAt: number) => T[]
+    modifier: (arr: T[], indexAt: number) => T[],
 ): T[] => {
     if (!arr) {
         return [];
@@ -262,7 +262,7 @@ const modifyAtIndex = <T>(
 export const insertItemAtIndex = <T>(
     index: number | IndexCallback<T>,
     value: T,
-    arr?: Maybe<T[]>
+    arr?: Maybe<T[]>,
 ): T[] => {
     if (!arr) {
         return [];
@@ -284,12 +284,12 @@ export const insertItemAtIndex = <T>(
 export const replaceItemAtIndex = <T>(
     index: number | IndexCallback<T>,
     newValue: T,
-    arr?: Maybe<T[]>
+    arr?: Maybe<T[]>,
 ): T[] =>
     modifyAtIndex(index, arr, (array, idx) => [
         ...array.slice(0, idx),
         newValue,
-        ...array.slice(idx + 1)
+        ...array.slice(idx + 1),
     ]);
 
 /**
@@ -300,11 +300,11 @@ export const replaceItemAtIndex = <T>(
  */
 export const removeItemAtIndex = <T>(
     index: number | IndexCallback<T>,
-    arr?: Maybe<T[]>
+    arr?: Maybe<T[]>,
 ): T[] =>
     modifyAtIndex(index, arr, (array, idx) => [
         ...array.slice(0, idx),
-        ...array.slice(idx + 1)
+        ...array.slice(idx + 1),
     ]);
 
 /**
@@ -396,7 +396,7 @@ export const chunk = <T>(arr: readonly T[], size: number): T[][] => {
  */
 export const groupBy = <T, K extends string | number | symbol>(
     arr: readonly T[],
-    getKey: (item: T) => K
+    getKey: (item: T) => K,
 ): Record<K, T[]> => {
     const result: Record<K, T[]> = {} as Record<K, T[]>;
     for (const item of arr) {

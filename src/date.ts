@@ -24,8 +24,8 @@ export const getMonthList = (): MonthName[] =>
         { length: 12 },
         (_, index): MonthName =>
             new Date(0, index).toLocaleString('en-US', {
-                month: 'long'
-            }) as MonthName
+                month: 'long',
+            }) as MonthName,
     );
 
 /**
@@ -111,7 +111,7 @@ export const toLongDate = (date: string): string => {
     return new Date(date).toLocaleDateString('en-US', {
         day: 'numeric',
         month: 'long',
-        year: 'numeric'
+        year: 'numeric',
     });
 };
 
@@ -159,8 +159,8 @@ const createNextDate = (values: NormalizedCronValues): Date =>
             values.days,
             values.hours,
             values.minutes,
-            0
-        )
+            0,
+        ),
     );
 
 const adjustToDayOfWeek = (date: Date, targetDay: number): void => {
@@ -177,7 +177,7 @@ const parseCronSyntax = (cronSyntax: string, now: Date): NormalizedCronValues =>
         hours: normalizeCronValue(hours, 0),
         minutes: normalizeCronValue(minutes, 0),
         months: normalizeCronValue(months, now.getUTCMonth() + 1),
-        year: now.getUTCFullYear()
+        year: now.getUTCFullYear(),
     };
 };
 
@@ -206,7 +206,7 @@ export const cronToDateTime = (cronSyntax: string): Date => {
 export const dateRangeGenerator = function* dateRangeGenerator(
     start: Date,
     end: Date,
-    step = 1
+    step = 1,
 ): Generator<Date> {
     if (step <= 0) throw new RangeError('step must be a positive number');
     let currentDateMs = start.getTime();
@@ -241,7 +241,7 @@ const TIME_INTERVALS: [number, string, string][] = [
     [2_592_000, 'month', 'months'],
     [86_400, 'day', 'days'],
     [3600, 'hour', 'hours'],
-    [60, 'minute', 'minutes']
+    [60, 'minute', 'minutes'],
 ];
 
 export const timeAgo = (date: Date): string => {
@@ -308,7 +308,7 @@ export const formatDuration = (milliseconds: number): string => {
         [86_400, 'd'],
         [3600, 'h'],
         [60, 'm'],
-        [1, 's']
+        [1, 's'],
     ] as const) {
         const count = Math.floor(seconds / size);
         seconds %= size;
@@ -354,5 +354,5 @@ export const endOfDay = (date: Date): Date => {
 export const formatLocalizedDate = (
     date: Date | string | number,
     options?: Intl.DateTimeFormatOptions,
-    locale = 'en-US'
+    locale = 'en-US',
 ): string => new Intl.DateTimeFormat(locale, options).format(new Date(date));

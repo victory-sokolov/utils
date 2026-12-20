@@ -352,7 +352,7 @@ export enum StatusCodes {
      *
      * The 511 status code indicates that the client needs to authenticate to gain network access.
      */
-    NETWORK_AUTHENTICATION_REQUIRED = 511
+    NETWORK_AUTHENTICATION_REQUIRED = 511,
 }
 
 export enum ReasonPhrases {
@@ -413,7 +413,7 @@ export enum ReasonPhrases {
     UNPROCESSABLE_ENTITY = 'Unprocessable Entity',
     UNSUPPORTED_MEDIA_TYPE = 'Unsupported Media Type',
     USE_PROXY = 'Use Proxy',
-    MISDIRECTED_REQUEST = 'Misdirected Request'
+    MISDIRECTED_REQUEST = 'Misdirected Request',
 }
 
 export const getStatusCode = (reasonPhrase: string): StatusCodes | undefined => {

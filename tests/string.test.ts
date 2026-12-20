@@ -15,7 +15,7 @@ import {
     removeZeroWidthSpace,
     slugify,
     startsWithAny,
-    truncate
+    truncate,
 } from '../src/string';
 
 describe('string-utils', () => {

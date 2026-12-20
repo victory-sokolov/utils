@@ -5,7 +5,7 @@ const htmlEscapes = {
     '&': '&amp;',
     "'": '&#39;',
     '<': '&lt;',
-    '>': '&gt;'
+    '>': '&gt;',
 };
 const htmlUnescapes = flip(htmlEscapes) as Record<string, string>;
 
@@ -41,7 +41,7 @@ export const escape = (str: string): string => {
     if (str && reHasUnescapedHtml.test(str)) {
         return str.replaceAll(
             reUnescapedHtml,
-            (chr) => htmlEscapes[chr as keyof typeof htmlEscapes]
+            (chr) => htmlEscapes[chr as keyof typeof htmlEscapes],
         );
     }
     return str || '';

@@ -60,7 +60,7 @@ export const cache = <T = unknown>(): CacheAPI<T> => {
 
         get size(): number {
             return store.size;
-        }
+        },
     };
 };
 
@@ -97,7 +97,7 @@ const createLruSet =
 
         store.set(key, {
             expiresAt: Date.now() + ttl,
-            value
+            value,
         });
     };
 
@@ -130,7 +130,7 @@ export const lruCache = <T = unknown>(maxSize: number, ttl: number): LRUCacheAPI
 
         get size(): number {
             return store.size;
-        }
+        },
     };
 };
 
@@ -143,7 +143,7 @@ export const lruCache = <T = unknown>(maxSize: number, ttl: number): LRUCacheAPI
 export const withCache = <TArgs extends unknown[], TResult>(
     fn: (...args: TArgs) => Promise<TResult>,
     cacheInstance: LRUCacheAPI<{ cached: boolean; result: TResult }>,
-    getKey: (...args: TArgs) => string
+    getKey: (...args: TArgs) => string,
 ): ((...args: TArgs) => Promise<{ cached: boolean; result: TResult }>) =>
     (() => {
         const inFlight = new Map<string, Promise<TResult>>();

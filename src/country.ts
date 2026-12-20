@@ -20,10 +20,10 @@ export const getCountryFromISO = (iso: string): Maybe<string> => {
  * @returns Object with latitude and longitude properties
  */
 export const showPosition = (
-    position: GeolocationPosition
+    position: GeolocationPosition,
 ): { latitude: number; longitude: number } => ({
     latitude: position.coords.latitude,
-    longitude: position.coords.longitude
+    longitude: position.coords.longitude,
 });
 
 /**
@@ -38,7 +38,7 @@ export const getLocation = (): Promise<{ latitude: number; longitude: number }> 
         }
         navigator.geolocation.getCurrentPosition(
             (position) => resolve(showPosition(position)),
-            (error) => reject(error)
+            (error) => reject(error),
         );
     });
 
@@ -49,7 +49,7 @@ export const getLocation = (): Promise<{ latitude: number; longitude: number }> 
  */
 export const getFlagEmoji = (countryCode: string): string => {
     const codePoints = [...countryCode.toUpperCase()].map(
-        (char) => 127_397 + (char.codePointAt(0) ?? 0)
+        (char) => 127_397 + (char.codePointAt(0) ?? 0),
     );
     return String.fromCodePoint(...codePoints);
 };

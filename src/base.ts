@@ -47,7 +47,7 @@ export const bytesToSize = (bytes: number): string => {
 };
 
 const createPendingInvocation = <Args extends unknown[]>(
-    fn: (...args: Args) => void
+    fn: (...args: Args) => void,
 ): {
     hasPending: () => boolean;
     run: () => void;
@@ -67,7 +67,7 @@ const createPendingInvocation = <Args extends unknown[]>(
         setPendingArgs: (args: Args): void => {
             lastArgs = args;
             hasLastArgs = true;
-        }
+        },
     };
 };
 
@@ -80,7 +80,7 @@ const createPendingInvocation = <Args extends unknown[]>(
  */
 export const debounce = <T extends unknown[]>(
     fn: (...args: T) => void,
-    delay: number
+    delay: number,
 ): ((...args: T) => void) & { flush: () => void } => {
     let timeoutID: ReturnType<typeof setTimeout> | null = null;
     const pending = createPendingInvocation(fn);
@@ -111,7 +111,7 @@ export const debounce = <T extends unknown[]>(
  */
 export const throttle = <Args extends unknown[]>(
     fn: (...args: Args) => void,
-    cooldown: number
+    cooldown: number,
 ): ((...args: Args) => void) => {
     const pending = createPendingInvocation(fn);
 

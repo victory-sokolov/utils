@@ -5,7 +5,7 @@ import {
     decryptData,
     encryptData,
     hashString,
-    validateHash
+    validateHash,
 } from '../../src/node/cryptography';
 
 describe('cryptography', () => {
@@ -13,7 +13,7 @@ describe('cryptography', () => {
         it('should hash a string and return salt, hash, iterations, and keyLen', () => {
             const testString = 'myPassword123';
             const { salt, hash, iterations, keyLen, digest } = hashString({
-                str: testString
+                str: testString,
             });
 
             expect(salt).toBeTypeOf('string');
@@ -49,7 +49,7 @@ describe('cryptography', () => {
             const { iterations, keyLen } = hashString({
                 iterations: customIterations,
                 keyLen: customKeyLen,
-                str: testString
+                str: testString,
             });
 
             expect(iterations).toBe(customIterations);
@@ -61,7 +61,7 @@ describe('cryptography', () => {
         it('should validate a correct hash', () => {
             const testString = 'myPassword123';
             const { salt, hash, iterations, keyLen, digest } = hashString({
-                str: testString
+                str: testString,
             });
 
             const isValid = validateHash({
@@ -70,7 +70,7 @@ describe('cryptography', () => {
                 keyLen,
                 password: testString,
                 savedHash: hash,
-                savedSalt: salt
+                savedSalt: salt,
             });
             expect(isValid).toBe(true);
         });
@@ -79,7 +79,7 @@ describe('cryptography', () => {
             const testString = 'myPassword123';
             const wrongString = 'wrongPassword';
             const { salt, hash, iterations, keyLen, digest } = hashString({
-                str: testString
+                str: testString,
             });
 
             const isValid = validateHash({
@@ -88,7 +88,7 @@ describe('cryptography', () => {
                 keyLen,
                 password: wrongString,
                 savedHash: hash,
-                savedSalt: salt
+                savedSalt: salt,
             });
             expect(isValid).toBe(false);
         });
@@ -96,7 +96,7 @@ describe('cryptography', () => {
         it('should invalidate a tampered hash', () => {
             const testString = 'myPassword123';
             const { salt, hash, iterations, keyLen, digest } = hashString({
-                str: testString
+                str: testString,
             });
             // Use a character different from the first one to ensure tampering
             const firstChar = hash[0]!;
@@ -109,7 +109,7 @@ describe('cryptography', () => {
                 keyLen,
                 password: testString,
                 savedHash: tamperedHash,
-                savedSalt: salt
+                savedSalt: salt,
             });
             expect(isValid).toBe(false);
         });
@@ -117,7 +117,7 @@ describe('cryptography', () => {
         it('should invalidate a tampered salt', () => {
             const testString = 'myPassword123';
             const { hash, salt, iterations, keyLen, digest } = hashString({
-                str: testString
+                str: testString,
             });
             // Tamper with the original salt that was used to create the hash
             const firstChar = salt[0]!;
@@ -130,7 +130,7 @@ describe('cryptography', () => {
                 keyLen,
                 password: testString,
                 savedHash: hash,
-                savedSalt: tamperedSalt
+                savedSalt: tamperedSalt,
             });
             expect(isValid).toBe(false);
         });
@@ -150,7 +150,7 @@ describe('cryptography', () => {
 
         it('should reject Promise for encryptData with short secret key', () => {
             return expect(encryptData('test', 'short')).rejects.toThrow(
-                'secretKey must be at least 32 characters long'
+                'secretKey must be at least 32 characters long',
             );
         });
 
@@ -158,7 +158,7 @@ describe('cryptography', () => {
             // Use a base64 string long enough to pass the length check (SALT_LENGTH + IV_LENGTH + some ciphertext)
             const fakeEncrypted = Buffer.alloc(50, 'a').toString('base64');
             return expect(decryptData(fakeEncrypted, 'short')).rejects.toThrow(
-                'secretKey must be at least 32 characters long'
+                'secretKey must be at least 32 characters long',
             );
         });
 
@@ -168,7 +168,7 @@ describe('cryptography', () => {
 
         it('should encrypt and decrypt a longer string successfully', () => {
             return testRoundTrip(
-                'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
+                'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
             );
         });
 
@@ -185,7 +185,7 @@ describe('cryptography', () => {
             return encryptData(originalText, secretKey).then((encrypted) => {
                 const tamperedEncrypted = `${encrypted.slice(0, -5)}AAAAA`;
                 return expect(
-                    decryptData(tamperedEncrypted, secretKey)
+                    decryptData(tamperedEncrypted, secretKey),
                 ).rejects.toThrow();
             });
         });
@@ -194,7 +194,7 @@ describe('cryptography', () => {
             // Create data shorter than SALT_LENGTH + IV_LENGTH (16 + 12 = 28 bytes)
             const tooShortData = Buffer.from('short').toString('base64');
             return expect(decryptData(tooShortData, secretKey)).rejects.toThrow(
-                'encryptedData is too short or malformed'
+                'encryptedData is too short or malformed',
             );
         });
     });

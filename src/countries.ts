@@ -287,5 +287,5 @@ export const COUNTRY_NAMES: Record<string, string> = {
     ZM: 'Zambia',
     ZR: 'Congo - Kinshasa',
     ZW: 'Zimbabwe',
-    ZZ: 'Unknown Region'
+    ZZ: 'Unknown Region',
 };

@@ -44,7 +44,7 @@ describe('bytesToSize', () => {
 describe('timer-based functions', () => {
     beforeEach(() => {
         vi.useFakeTimers({
-            toFake: ['setTimeout', 'setInterval', 'clearTimeout', 'clearInterval']
+            toFake: ['setTimeout', 'setInterval', 'clearTimeout', 'clearInterval'],
         });
     });
 

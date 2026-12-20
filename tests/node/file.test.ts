@@ -13,7 +13,7 @@ import {
     isFileExists,
     readDirRecursive,
     readJsonFile,
-    writeJsonFile
+    writeJsonFile,
 } from '../../src/node/file';
 
 describe('readDirRecursive', () => {

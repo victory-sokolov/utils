@@ -18,7 +18,7 @@ describe('hashString and validateHash', () => {
             keyLen,
             password,
             savedHash: hash,
-            savedSalt: salt
+            savedSalt: salt,
         });
         expect(isValid).toBe(true);
     });
@@ -33,7 +33,7 @@ describe('hashString and validateHash', () => {
             keyLen,
             password: 'wrongPassword',
             savedHash: hash,
-            savedSalt: salt
+            savedSalt: salt,
         });
         expect(isValid).toBe(false);
     });

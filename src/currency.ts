@@ -27,7 +27,7 @@ const getFractionDigits = (dollars: number): number => {
 export const toDollars = (
     cents: number,
     currency: Currency = 'USD',
-    locale = 'en-US'
+    locale = 'en-US',
 ): string => (cents / 100).toLocaleString(locale, { currency, style: 'currency' });
 
 /**
@@ -39,7 +39,7 @@ export const toDollars = (
 export const formatPrice = (
     priceInCents: string,
     currency: Currency = 'USD',
-    locale = 'en-US'
+    locale = 'en-US',
 ): string => {
     const price = Number(priceInCents);
 
@@ -54,6 +54,6 @@ export const formatPrice = (
     return new Intl.NumberFormat(locale, {
         currency,
         minimumFractionDigits,
-        style: 'currency'
+        style: 'currency',
     }).format(dollars);
 };

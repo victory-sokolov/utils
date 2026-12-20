@@ -131,7 +131,7 @@ export const removeTrackingParams = (value: string): string => {
         'dclid',
         'ttclid',
         'mc_cid',
-        'mc_eid'
+        'mc_eid',
     ]);
     // Snapshot keys before deleting parameters to avoid skipping adjacent entries.
     const keys = new Set(url.searchParams.keys());

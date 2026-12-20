@@ -34,21 +34,21 @@ export const fileToBase64 = (file: Blob): Promise<string | ArrayBuffer | null> =
             () => {
                 resolve(reader.result);
             },
-            { once: true }
+            { once: true },
         );
         reader.addEventListener(
             'error',
             () => {
                 reject(reader.error ?? new Error('File read error'));
             },
-            { once: true }
+            { once: true },
         );
         reader.addEventListener(
             'abort',
             () => {
                 reject(reader.error ?? new Error('File read aborted'));
             },
-            { once: true }
+            { once: true },
         );
         reader.readAsDataURL(file);
     });
