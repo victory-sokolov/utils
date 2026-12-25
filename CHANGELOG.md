@@ -1,3 +1,13 @@
+# [1.9.0](https://github.com/victory-sokolov/utils/compare/v1.8.0...v1.9.0) (2026-12-25)
+
+### Bug Fixes
+
+* fix duplicate code ([ba51fda](https://github.com/victory-sokolov/utils/commit/ba51fda9e1c3c09358c4e27963f13193ff9b06c3))
+
+### Features
+
+* add deep readonly type ([0c465e4](https://github.com/victory-sokolov/utils/commit/0c465e4050078aa4526471aca40932175773e5b3))
+
 # [1.8.0](https://github.com/victory-sokolov/utils/compare/v1.7.0...v1.8.0) (2026-12-17)
 
 ### Bug Fixes
