@@ -79,7 +79,7 @@
         "postversion": "git push && git push --tags",
         "typecheck": "tsc --pretty",
         "check": "bun run typecheck && bun run lint && bun run format:check && bun run test && bun run jscpd",
-        "clean": "rimraf ./node_modules && rimraf dist",
+        "clean": "node -e \"const { rmSync } = require('node:fs'); rmSync('./node_modules', { recursive: true, force: true }); rmSync('dist', { recursive: true, force: true })\"",
         "prepush": "git pull --rebase",
         "update": "bun update -i",
         "jscpd": "jscpd src/ tests",
