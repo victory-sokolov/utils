@@ -66,3 +66,21 @@ export const unescape = (str: string): string => {
     }
     return str || '';
 };
+
+/**
+ * Serialize a JSON value for raw content inside an HTML script element,
+ * including JSON-LD. Unicode escapes preserve JSON values while preventing
+ * literal HTML tags (especially a closing script tag) in the output.
+ * Not intended for HTML attributes or executable JavaScript expressions.
+ * @throws TypeError if the input cannot be represented as a JSON value.
+ */
+export const serializeJsonForScript = (value: unknown): string => {
+    const json = JSON.stringify(value);
+    if (json === undefined) {
+        throw new TypeError('Expected a JSON-serializable value');
+    }
+
+    return json.replaceAll(/[<>&\u2028\u2029]/g, character =>
+        '\\u' + character.charCodeAt(0).toString(16).padStart(4, '0'),
+    );
+};

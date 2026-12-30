@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { escape, removeHtmlTags, removeInlineStyles, unescape } from '../src/html';
+import {
+    escape,
+    removeHtmlTags,
+    removeInlineStyles,
+    serializeJsonForScript,
+    unescape,
+} from '../src/html';
 
 describe('removeHtmlTags', () => {
     it('remove tags', () => {
@@ -111,5 +117,33 @@ describe('unescape HTML entities', () => {
 
     it('should return &apos; for &apos; as it is not in the unescapes map', () => {
         expect(unescape('&apos;')).toBe('&apos;');
+    });
+});
+
+describe('serializeJsonForScript', () => {
+    it('prevents literal closing script tags without changing JSON values', () => {
+        const value = {
+            name: '</ScRiPt><script>alert(1)</script>',
+            text: 'a & b > c \u2028 \u2029',
+        };
+        const serialized = serializeJsonForScript(value);
+
+        expect(serialized).not.toMatch(/[<>&\u2028\u2029]/);
+        expect(serialized).toContain('\\u003c');
+        expect(JSON.parse(serialized)).toEqual(value);
+    });
+
+    it.each([null, true, 42, 'hello', [1, 'two'], { nested: true }].map(value => ({ value })))(
+        'retains valid JSON: $value',
+        ({ value }) => {
+            expect(JSON.parse(serializeJsonForScript(value))).toEqual(value);
+        },
+    );
+
+    it('rejects unrepresentable top-level values', () => {
+        expect(() => serializeJsonForScript(undefined)).toThrow(TypeError);
+        expect(() => serializeJsonForScript(() => 1)).toThrow(TypeError);
+        expect(() => serializeJsonForScript(Symbol('value'))).toThrow(TypeError);
+        expect(() => serializeJsonForScript(BigInt(1))).toThrow(TypeError);
     });
 });
