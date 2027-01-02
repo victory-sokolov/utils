@@ -57,6 +57,12 @@ export const fetchJson = <T>(
 export const fetchText = (url: string, options: FetchOptions = {}): Promise<string> =>
     fetchBody(url, options, response => response.text());
 
+/** Fetch a successful binary response with a timeout covering headers and body. */
+export const fetchArrayBuffer = (
+    url: string,
+    options: FetchOptions = {},
+): Promise<ArrayBuffer> => fetchBody(url, options, response => response.arrayBuffer());
+
 /** Calculate capped exponential retry delay, starting with attempt zero. */
 export const calculateExponentialBackoff = (
     attempt: number,

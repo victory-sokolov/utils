@@ -158,6 +158,14 @@ const isValid = isEmail('test@example.com'); // true
 - `camelToKebab(str: string): string` - Convert camelCase to kebab-case
 - `kebabToCamel(str: string): string` - Convert kebab-case to camelCase
 
+### HTTP
+
+- `fetchJson<T>(url: string, options?: FetchOptions): Promise<FetchResult<T>>` - Fetch JSON and return the data and response
+- `fetchText(url: string, options?: FetchOptions): Promise<string>` - Fetch text
+- `fetchArrayBuffer(url: string, options?: FetchOptions): Promise<ArrayBuffer>` - Fetch binary data (images, files, etc.)
+
+All three reject unsuccessful HTTP responses, support cancellation, and enforce a configurable timeout (30 seconds by default) covering headers and body.
+
 ### Object
 
 - `deepClone<T>(obj: T): T` - Deep clone an object
